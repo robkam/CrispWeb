@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xml:lang="en-GB" lang="en-GB" dir="ltr" xmlns="http://www.w3.org/1999/xhtml">
+<head dir="ltr" lang="en-GB">
+	<title>The Müller Family of Danzig (private version) - Müller</title>
+	<meta charset="UTF-8" />
+	<meta name ="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=0.5, maximum-scale=10.0, user-scalable=yes" />
+	<meta name ="apple-mobile-web-app-capable" content="yes" />
+	<meta name="generator" content="Gramps AIO64-6.0.8--1 http://gramps-project.org/" />
+	<meta name="author" content="" />
+	<link href="../../../images/favicon2.ico" rel="shortcut icon" type="image/x-icon" />
+<meta content="Müller directory in The Müller Family of Danzig (private version)." name="description" />
+<meta content="scale" name="text-scale" />
+<meta content="noindex" name="robots" />
+<link href="../../../css/crisp.css" media="all" rel="stylesheet" type="text/css" />
+<script defer="defer" src="../../../js/crisp.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+	<script src="https://openlayers.org/en/v6.15.1/build/ol.js"></script>
+	<link href="https://openlayers.org/en/v6.15.1/css/ol.css" rel="stylesheet" type="text/css" />
+</head>
+<body dir="ltr">
+	<div id="outerwrapper">
+		<a class="crisp-skip-link" href="#crisp-main">Skip to content</a>
+		<header class="ltr" id="header">
+			<div class="crisp-site-banner-wrap">
+				<div class="crisp-site-banner">
+					<img alt="" class="crisp-site-banner-img" src="../../../images/Panorama_Gda%C5%84ska_1573_f._Hogenberg.jpg" />
+				</div>
+				<div class="crisp-site-badge crisp-site-badge-straddle crisp-site-badge-framed">
+					<img alt="" class="crisp-site-badge-img" src="../../../images/Molen_op_de_Tempelhofer_Berg%2C_Berlijn_M%C3%BChle_auf_dem_Tempelhofer_Berge._Berlin_(titel_op_object)_Ansichten_von_Deutschland_Berlin_und_Potsdam_(serietitel_op_object)%2C_RP-F-F13336.jpg" />
+				</div>
+			</div>
+			<h1 class="nav" id="SiteTitle">The Müller Family of Danzig (private version)</h1>
+		</header>
+		<nav aria-label="Site navigation" class="wrappernav ltr" id="nav">
+			<div class="container">
+				<ul class="nav" id="dropmenu">
+					<li><a href="../../../index.html">Surnames</a></li>
+					<li><a href="../../../individuals.html">Individuals</a></li>
+					<li><a href="../../../families.html">Families</a></li>
+					<li><a href="../../../dna.html">DNA</a></li>
+					<li><a href="../../../tags.html">Tags</a></li>
+					<li><a href="../../../events.html">Events</a></li>
+					<li><a href="../../../places.html">Places</a></li>
+					<li class = "CurrentSection"><a href="../../../heatmaps.html" aria-current="page">Heatmaps</a></li>
+					<li><a href="../../../sources.html">Sources</a></li>
+					<li><a href="../../../repositories.html">Repositories</a></li>
+					<li><a href="../../../media.html">Media</a></li>
+					<li><a href="../../../thumbnails.html">Thumbnails</a></li>
+					<li><a href="../../../cal/2026/index.html">Calendar</a></li>
+					<li><a href="../../../addressbook.html">Address Book</a></li>
+					<li><a href="../../../statistics.html">Statistics</a></li>
+					<li><a href="../../../updates.html">Updates</a></li>
+				</ul>
+			</div>
+		</nav>
+		<button aria-label="Go to top" id="gototop" onclick="GoToTop()" type="button">
+			<svg aria-hidden="true" class="triangle" viewBox="0 0 100 100">
+				<polygon points="0,100 100,100, 50,10">
+				</polygon>
+			</svg>
+		</button>
+		<main id="crisp-main" tabindex="-1">
+			<div class="content" id="HeatmapMap">
+				<div id="map_canvas">
+				</div>
+				<div class="ol-popup" id="popup">
+					<a aria-label="Close" class="ol-popup-closer" href="#" id="popup-closer">
+					</a>
+					<div class="ol-popup-title" id="popup-title">
+					</div>
+					<div class="ol-popup-content" id="popup-content">
+					</div>
+				</div>
+				<div class="ol-popup" id="tooltip">
+					<div id="tooltip-content">
+					</div>
+				</div>
+			</div>
+		</main>
+	<script>
+	window.addEventListener("load", function() {
+  var map;
+  var marker_png = "../../../images/marker.png";
+  var tracelife = [
+    [13.405000, 52.520000, " \u003ca href=\"../../../plc/0/b/105978611b0b4fd9d91687bfb6b0.html\"\u003eBerlin, Germany\u003c/a\u003e", "\u003cp\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/5/a/105978611b0371738a20ede1a4a5.html' target='_self'\u003eBirth\u003c/a\u003e (1 Jan 1900)\u003cbr\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/d/f/105978611b145748a9c9aad7bdfd.html' target='_self'\u003eEducation\u003c/a\u003e (between Oct 1918 and Jul 1922)\u003cbr\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/d/0/105978611b1d7f488b3b975e460d.html' target='_self'\u003eGraduation\u003c/a\u003e (1923)\u003cbr\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/8/f/105978611b3b7d7e29993a28fdf8.html' target='_self'\u003eDeath\u003c/a\u003e (31 Dec 1970)\u003cbr\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/a/c/1059786120013201e3099d49e4ca.html' target='_self'\u003eMarriage\u003c/a\u003e (12 Dec 1922)\u003cbr\u003e\u003ca href='../../../ppl/f/2/105978611b591d3757a832dba62f.html' target='_self'\u003e\u00c9lodie-Marie O\u0026#39;Connor\u003c/a\u003e: \u003ca href='../../../evt/a/c/1059786120013201e3099d49e4ca.html' target='_self'\u003eMarriage\u003c/a\u003e (12 Dec 1922)\u003cbr\u003e\u003ca href='../../../ppl/1/1/105978611d7b1c179fd894de5311.html' target='_self'\u003eClara Schmidt\u003c/a\u003e: \u003ca href='../../../evt/1/e/10597861208911682d179078ace1.html' target='_self'\u003eMarriage\u003c/a\u003e (14 Feb 1940)\u003cbr\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/1/e/10597861208911682d179078ace1.html' target='_self'\u003eMarriage\u003c/a\u003e (14 Feb 1940)\u003cbr\u003e\u003ca href='../../../ppl/d/d/105978611b6f41c1037849b972dd.html' target='_self'\u003eJohann Wolfgang M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/b/0/105978611b70309d593add204f0b.html' target='_self'\u003eBirth\u003c/a\u003e (15 May 1925)\u003cbr\u003e\u003ca href='../../../ppl/3/6/105978611b8fc530404d19d2f63.html' target='_self'\u003eKlara M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/e/0/105978611b902fa439d05099b90e.html' target='_self'\u003eBirth\u003c/a\u003e (10 Oct 1928)\u003cbr\u003e\u003ca href='../../../ppl/f/f/105978611f56243fb4d00e57daff.html' target='_self'\u003ePaul M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/d/7/105978611f577de1602cc72cc7d.html' target='_self'\u003eBirth\u003c/a\u003e (about 1874)\u003cbr\u003e\u003ca href='../../../ppl/f/f/105978611f56243fb4d00e57daff.html' target='_self'\u003ePaul M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/c/c/105978611f632be46e82acdce0cc.html' target='_self'\u003eEmigration\u003c/a\u003e (about 1919)\u003cbr\u003e\u003ca href='../../../ppl/f/f/105978611f56243fb4d00e57daff.html' target='_self'\u003ePaul M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/5/b/105978611fdf64fb83a63a1f8fb5.html' target='_self'\u003eMarriage\u003c/a\u003e (1898)\u003cbr\u003e\u003ca href='../../../ppl/2/6/105978611f815fd60474a43c0e62.html' target='_self'\u003eMargarete M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/5/b/105978611fdf64fb83a63a1f8fb5.html' target='_self'\u003eMarriage\u003c/a\u003e (1898)\u003cbr\u003e\u003ca href='../../../ppl/2/6/105978611f815fd60474a43c0e62.html' target='_self'\u003eMargarete M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/3/4/105978611f82336229589c857c43.html' target='_self'\u003eBirth\u003c/a\u003e (about 1877)\u003cbr\u003e\u003ca href='../../../ppl/f/4/105978611f9718bf7dfa4aff1c4f.html' target='_self'\u003eGertrud M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/2/c/105978611f9814cfd9aefbe29dc2.html' target='_self'\u003eBirth\u003c/a\u003e (about 1905)"],
+    [-0.127800, 51.507400, " \u003ca href=\"../../../plc/7/b/105978611b7c3532358647ea7fb7.html\"\u003eLondon, England, United Kingdom\u003c/a\u003e", "\u003cp\u003e\u003ca href='../../../ppl/6/0/105978611aff1868dab60e5e0b06.html' target='_self'\u003eHans J\u00fcrgen M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/7/c/105978622ebf56430306a29fe5c7.html' target='_self'\u003eResidence\u003c/a\u003e (from 1931 to 1938)\u003cbr\u003e\u003ca href='../../../ppl/d/d/105978611b6f41c1037849b972dd.html' target='_self'\u003eJohann Wolfgang M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/4/f/105978611b786c398680e249cdf4.html' target='_self'\u003eOccupation\u003c/a\u003e (from 1954 to 1990)\u003cbr\u003e\u003ca href='../../../ppl/d/d/105978611b6f41c1037849b972dd.html' target='_self'\u003eJohann Wolfgang M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/a/d/105978622edb578fe47de9362fda.html' target='_self'\u003eResidence\u003c/a\u003e (from 1962 to 1985)\u003cbr\u003e\u003ca href='../../../ppl/3/6/105978611b8fc530404d19d2f63.html' target='_self'\u003eKlara M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/b/a/105978611b986e4ca13e3e974bab.html' target='_self'\u003eBurial\u003c/a\u003e (12 Mar 2010)\u003cbr\u003e\u003ca href='../../../ppl/f/c/105978611cb74bc93983f29f5bcf.html' target='_self'\u003e\u0141ukasz \u017b\u00f3\u0142\u0107-\u00d8stergaard\u003c/a\u003e: \u003ca href='../../../evt/b/0/1059786120402b4ffe741fb83a0b.html' target='_self'\u003eMarriage\u003c/a\u003e (14 May 1955)\u003cbr\u003e\u003ca href='../../../ppl/3/6/105978611b8fc530404d19d2f63.html' target='_self'\u003eKlara M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/b/0/1059786120402b4ffe741fb83a0b.html' target='_self'\u003eMarriage\u003c/a\u003e (14 May 1955)\u003cbr\u003e\u003ca href='../../../ppl/f/c/105978611cb74bc93983f29f5bcf.html' target='_self'\u003e\u0141ukasz \u017b\u00f3\u0142\u0107-\u00d8stergaard\u003c/a\u003e: \u003ca href='../../../evt/6/d/10597861204a4cc318ea0dd0c2d6.html' target='_self'\u003eDivorce\u003c/a\u003e (after 1975)\u003cbr\u003e\u003ca href='../../../ppl/3/6/105978611b8fc530404d19d2f63.html' target='_self'\u003eKlara M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/6/d/10597861204a4cc318ea0dd0c2d6.html' target='_self'\u003eDivorce\u003c/a\u003e (after 1975)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/0/8/105978611bd42ac95dec3cd6da80.html' target='_self'\u003eBirth\u003c/a\u003e (12 Jan 1960)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/6/4/105978611bf22c4d3329ecee7346.html' target='_self'\u003eBaptism\u003c/a\u003e (20 Jan 1960)\u003cbr\u003e\u003ca href='../../../ppl/a/3/105978611c83705c8cea9f6c63a.html' target='_self'\u003eSophie M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/6/4/105978611bf22c4d3329ecee7346.html' target='_self'\u003eBaptism\u003c/a\u003e (20 Jan 1960)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/a/e/105978611c1a3cc3ed7e36c54fea.html' target='_self'\u003eOccupation\u003c/a\u003e (from Oct 1986 to 2020)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/0/e/105978611c275186745eafef5de0.html' target='_self'\u003eResidence\u003c/a\u003e (after 1990)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/8/1/105978611c3052d54bdf08394518.html' target='_self'\u003eRetirement\u003c/a\u003e (2020)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/d/3/105978611c38bd0d54c1d413a3d.html' target='_self'\u003eCustom Achievement\u003c/a\u003e (19 Jul 2012)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/a/6/105978611c42c9fbdafade3ac6a.html' target='_self'\u003eDeath\u003c/a\u003e (31 Dec 2024)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/e/9/105978611c4a2549726e4c32929e.html' target='_self'\u003eBurial\u003c/a\u003e (5 Jan 2025)\u003cbr\u003e\u003ca href='../../../ppl/e/1/105978611bcc7489715d4c78961e.html' target='_self'\u003eAlexander Sebastian M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/6/8/10597861205b57ebd79d969acb86.html' target='_self'\u003eMarriage\u003c/a\u003e (20 Jun 1988)\u003cbr\u003e\u003ca href='../../../ppl/9/c/105978611ce06cf012e06312f5c9.html' target='_self'\u003eZofia \u017b\u00f3\u0142\u0107-\u00d8stergaard\u003c/a\u003e: \u003ca href='../../../evt/6/8/10597861205b57ebd79d969acb86.html' target='_self'\u003eMarriage\u003c/a\u003e (20 Jun 1988)\u003cbr\u003e\u003ca href='../../../ppl/a/3/105978611c83705c8cea9f6c63a.html' target='_self'\u003eSophie M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/7/9/105978611c856eb5cccca51d6f97.html' target='_self'\u003eBirth\u003c/a\u003e (14 Feb 1965)\u003cbr\u003e\u003ca href='../../../ppl/a/9/105978611cfe2039f6102419259a.html' target='_self'\u003eMaya M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/4/c/105978611cfe17d3df205d55a0c4.html' target='_self'\u003eBirth\u003c/a\u003e (5 Oct 1990)\u003cbr\u003e\u003ca href='../../../ppl/3/4/105978611d28633a1dddd92c0c43.html' target='_self'\u003eKai M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/b/a/105978611d2a1c05a65da45f42ab.html' target='_self'\u003eBirth\u003c/a\u003e (1 Jan 2000)\u003cbr\u003e\u003ca href='../../../ppl/f/f/105978611f56243fb4d00e57daff.html' target='_self'\u003ePaul M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/1/0/105978611f6b77477026292bdb01.html' target='_self'\u003eImmigration\u003c/a\u003e (about 1919)\u003cbr\u003e\u003ca href='../../../ppl/f/f/105978611f56243fb4d00e57daff.html' target='_self'\u003ePaul M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/5/5/105978611f732a4fa06bb11ea555.html' target='_self'\u003eDeath\u003c/a\u003e (about 1945)\u003cbr\u003e\u003ca href='../../../ppl/2/6/105978611f815fd60474a43c0e62.html' target='_self'\u003eMargarete M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/4/a/105978611f8a7838d2eed914f2a4.html' target='_self'\u003eDeath\u003c/a\u003e (about 1952)\u003cbr\u003e\u003ca href='../../../ppl/f/4/105978611f9718bf7dfa4aff1c4f.html' target='_self'\u003eGertrud M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/4/2/105978611fa02e614ac2148c6324.html' target='_self'\u003eDeath\u003c/a\u003e (about 1985)\u003cbr\u003e\u003ca href='../../../ppl/f/4/105978611f9718bf7dfa4aff1c4f.html' target='_self'\u003eGertrud M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/0/2/105978611fef1b3a7c13b0f6f320.html' target='_self'\u003eMarriage\u003c/a\u003e (1932)\u003cbr\u003e\u003ca href='../../../ppl/9/f/105978611fb1676d323f6126fff9.html' target='_self'\u003eThomas Taylor\u003c/a\u003e: \u003ca href='../../../evt/0/2/105978611fef1b3a7c13b0f6f320.html' target='_self'\u003eMarriage\u003c/a\u003e (1932)"],
+    [139.650300, 35.676200, " \u003ca href=\"../../../plc/d/3/105978611baf15972fdedf3cba3d.html\"\u003eTokyo, Japan\u003c/a\u003e", "\u003cp\u003e\u003ca href='../../../ppl/d/d/105978611b6f41c1037849b972dd.html' target='_self'\u003eJohann Wolfgang M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/0/3/1059786120211dc208488cac2030.html' target='_self'\u003eMarriage\u003c/a\u003e (5 May 1958)\u003cbr\u003e\u003ca href='../../../ppl/b/6/105978611ba97f4910c0f846ba6b.html' target='_self'\u003e\u82b1\u5b50 \u4f50\u85e4\u003c/a\u003e: \u003ca href='../../../evt/0/3/1059786120211dc208488cac2030.html' target='_self'\u003eMarriage\u003c/a\u003e (5 May 1958)\u003cbr\u003e\u003ca href='../../../ppl/d/d/105978611b6f41c1037849b972dd.html' target='_self'\u003eJohann Wolfgang M\u00fcller\u003c/a\u003e: \u003ca href='../../../evt/e/f/1059786120292cc4be8511387afe.html' target='_self'\u003eMarriage\u003c/a\u003e (10 May 1958)\u003cbr\u003e\u003ca href='../../../ppl/b/6/105978611ba97f4910c0f846ba6b.html' target='_self'\u003e\u82b1\u5b50 \u4f50\u85e4\u003c/a\u003e: \u003ca href='../../../evt/e/f/1059786120292cc4be8511387afe.html' target='_self'\u003eMarriage\u003c/a\u003e (10 May 1958)"],];
+  var centerCoord = ol.proj.transform([11.858584210526322, 51.02059473684208], 'EPSG:4326', 'EPSG:3857');
+  var zoom = 4;
+  var modernSource = new ol.source.OSM();
+  var modernLayer = new ol.layer.Tile({
+    visible: true,
+    source: modernSource
+  });
+  var iconStyle = new ol.style.Style({
+    image: new ol.style.Icon({
+      anchor: [0.2, 48],
+      anchorXUnits: 'fraction',
+      anchorYUnits: 'pixels',
+      opacity: 1.0,
+      src: marker_png
+    })
+  });
+  var markerSource = new ol.source.Vector({});
+  for (var i = 0; i < tracelife.length; i++) {
+    var loc = tracelife[i];
+    var iconFeature = new ol.Feature({
+      geometry: new ol.geom.Point(ol.proj.transform([loc[0], loc[1]],
+        'EPSG:4326', 'EPSG:3857')),
+      name: loc[2],
+      data: loc[3]
+    });
+    iconFeature.setStyle(iconStyle);
+    markerSource.addFeature(iconFeature);
+  }
+  var mapLayers = [modernLayer];
+  var heat = new ol.layer.Heatmap({
+    source: markerSource,
+    radius: 8,
+    blur: 15
+  });
+  mapLayers.push(heat);
+  map = new ol.Map({
+    target: 'map_canvas',
+    layers: mapLayers,
+    view: new ol.View({ center: centerCoord, zoom: zoom })
+  });
+  var element = document.getElementById('popup');
+  var content = document.getElementById('popup-content');
+  var ptitle = document.getElementById('popup-title');
+  var closer = document.getElementById('popup-closer');
+  var tip = document.getElementById('tooltip');
+  var tipcontent = document.getElementById('tooltip-content');
+  var tltip1 = undefined;
+  var tltip2 = undefined;
+  var tooltip = new ol.Overlay({
+    element: tip,
+    positioning: 'bottom-center',
+    offset: [0, -8]
+  });
+  map.addOverlay(tooltip);
+  var popup = new ol.Overlay({
+    element: element,
+    positioning: 'bottom-center',
+    autoPan: false,
+    autoPanAnimation: { duration: 0 },
+    stopEvent: true
+  });
+  map.addOverlay(popup);
+  closer.onclick = function() {
+    element.style.display = 'none';
+    popup.setPosition(undefined);
+    closer.blur();
+    tltip1 = undefined;
+    tltip2 = undefined;
+    return false;
+  };
+  map.on('pointermove', function(evt) {
+    evt.preventDefault();
+    if (tltip2 !== undefined) {
+      return;
+    }
+    var feature = this.forEachFeatureAtPixel(evt.pixel,
+      function(feature, layer) {
+        tltip1 = feature;
+        return feature;
+      });
+    var clickable = feature && feature.get('data') && feature.get('data').trim();
+    map.getTargetElement().style.cursor = clickable ? 'pointer' : '';
+    if (evt.dragging) {
+      tip.style.display = 'none';
+      tooltip.setPosition(undefined);
+      return;
+    }
+    if (feature) {
+      var coordinate = evt.coordinate;
+      tipcontent.innerHTML = feature.get('name');
+      tip.style.display = 'block';
+      tooltip.setPosition(coordinate);
+    } else {
+      tip.style.display = 'none';
+      tooltip.setPosition(undefined);
+    }
+  });
+  map.on('singleclick', function(evt) {
+    evt.preventDefault();
+    if (tltip1 !== undefined) {
+      tip.style.display = 'none';
+      tooltip.setPosition(undefined);
+    }
+    var feature = map.forEachFeatureAtPixel(evt.pixel,
+      function(feature, layer) {
+        return feature;
+      });
+    if (feature) {
+      var data = feature.get('data');
+      if (!data || !data.trim()) {
+        return;
+      }
+      tltip2 = feature;
+      var coordinate = evt.coordinate;
+      var title = '<h2>' + feature.get('name') + '</h2>';
+      ptitle.innerHTML = title;
+      content.innerHTML = feature.get('data');
+      element.style.display = 'block';
+      popup.setPosition(coordinate);
+    }
+  });
+  var switchButtons = document.querySelectorAll('.crisp-map-switch-btn[data-crisp-layer]');
+  for (var s = 0; s < switchButtons.length; s++) {
+    switchButtons[s].addEventListener('click', function() {
+      var wantHist = this.getAttribute('data-crisp-layer') === 'historical';
+      modernLayer.setVisible(!wantHist);
+      var all = document.querySelectorAll('.crisp-map-switch-btn[data-crisp-layer]');
+      for (var b = 0; b < all.length; b++) {
+        all[b].setAttribute('aria-pressed', all[b] === this ? 'true' : 'false');
+      }
+    });
+  }
+});
+	</script>
+		<div class="fullclear"></div>
+		<footer id="footer">
+			<p id="createdate">
+			Generated by <a href="http://gramps-project.org/" target="_blank" rel="noopener noreferrer">Gramps</a> AIO64-6.0.8--1 on 19 Dec 2026
+			</p>
+			<p id="copyright">
+			&copy; 2026 Rob Kam
+			</p>
+		</footer>
+	</div>
+</body>
+</html>
