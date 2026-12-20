@@ -6,6 +6,8 @@ Nothing in this guide requires programming. Every setting named here appears in 
 
 ## Quick start
 
+Download the latest release archive, [CrispWeb.addon.tgz](https://github.com/robkam/CrispWeb/releases/latest/download/CrispWeb.addon.tgz), and follow the installation instructions in [addon/README.md](../addon/README.md) before you start.
+
 1. Choose the person the site is built around and how many generations of their ancestors and descendants the site should reach. The person is the Filter Person on the Report Options tab, and the generation counts are on the Crisp Options tab. Leave the filter on the entire database when you want every record in your tree.
 2. Choose the destination folder on the Report Options tab. Gramps suggests a folder named after your tree and ending in `_crispweb`.
 3. Click OK and wait for the report to finish. Open the destination folder and double click `index.html` to read the site. No server is needed.

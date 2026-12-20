@@ -38,10 +38,10 @@ Depending on your data and report options, CrispWeb generates up to sixteen dire
 ## Installation and generating a site
 
 1. Close Gramps.
-2. Copy the nine files of the `CrispWeb` folder into the Gramps user plug-in folder:
-   - Windows: `%APPDATA%\gramps\gramps60\plugins\CrispWeb\`
-   - Linux: `~/.gramps/gramps60/plugins/CrispWeb/`
-   - macOS: `~/Library/Application Support/gramps/gramps60/plugins/CrispWeb/`
+2. Download [CrispWeb.addon.tgz](https://github.com/robkam/CrispWeb/releases/latest/download/CrispWeb.addon.tgz) and extract the archive into the Gramps user plug-in directory. The archive holds a top-level `CrispWeb` folder with the nine payload files and the compiled translation catalogues, so extracting into the directory below produces the `CrispWeb` folder there. The plug-in directory is:
+   - Windows: `%APPDATA%\gramps\gramps60\plugins\`
+   - Linux: `~/.gramps/gramps60/plugins/`
+   - macOS: `~/Library/Application Support/gramps/gramps60/plugins/`
 3. Start Gramps, open the family tree that you want to publish, and choose **Reports > Web Pages > Crisp Web Site**.
 4. Set the destination folder, then choose the pages and the details that you want under **Crisp Options**.
 5. Generate the site, then open `index.html` in the destination folder.
@@ -328,6 +328,7 @@ Notes:
 ## Issues, licence and credits
 
 - Source code and updates: https://github.com/robkam/CrispWeb
+- Latest release: https://github.com/robkam/CrispWeb/releases/latest
 - Report a bug or ask a question at https://github.com/robkam/CrispWeb/issues
 - CrispWeb is licensed under GPL-2.0-or-later.
 - CrispWeb is maintained by Rob Kam. It is an alternative presentation layer for the NarrativeWeb architecture that Serge Noiraud and contributors created for the Gramps project.
