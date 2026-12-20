@@ -1,0 +1,14 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "attr-delimiter": "off",
+    "attr-spacing": "off",
+    "attribute-boolean-style": "off",
+    "long-title": "off",
+    "no-implicit-button-type": "warn",
+    "no-inline-style": "off",
+    "no-trailing-whitespace": "off",
+    "prefer-native-element": "off",
+    "void-style": "off"
+  }
+}

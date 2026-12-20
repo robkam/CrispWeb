@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+exclude = ["scratch"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "crisp_base",
+    "crisp_directories",
+    "crisp_family",
+    "crisp_pages",
+    "crisp_person",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"addon/CrispWeb.gpr.py" = ["F821"]
+"test/make_coverage.gpr.py" = ["F403", "F405"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

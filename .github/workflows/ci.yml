@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest
+
+      - name: Compile check
+        run: python -m py_compile addon/*.py test/*.py tools/*.py tests/*.py
+
+      - name: Source audit
+        run: python tools/audit_source.py
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest
+
+      - name: Whitespace and conflict-marker check
+        run: git -c core.whitespace=cr-at-eol diff-tree --check $(git hash-object -t tree /dev/null) HEAD -- addon test tools tests
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Stylelint
+        run: npm install -g stylelint stylelint-config-recommended
+
+      - name: Stylelint on stylesheet
+        run: stylelint --config-basedir "$(npm root -g)" addon/crisp.css

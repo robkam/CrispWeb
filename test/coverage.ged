@@ -1,0 +1,966 @@
+0 HEAD
+1 SOUR CrispWebFixture
+2 VERS 1.0
+2 NAME CrispWeb GEDCOM Coverage Fixture
+2 CORP CrispWeb Project
+3 ADDR Repository Root
+4 ADR1 Repository Root
+4 CTRY Open Source
+1 DEST ANY
+1 DATE 15 NOV 2026
+1 SUBM @U1@
+1 FILE test/coverage.ged
+1 COPR GPL-2.0-or-later
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 LANG en
+1 PLAC
+2 FORM City, County, State, Country
+0 @U1@ SUBM
+1 NAME CrispWeb Fixture Submitter
+1 NOTE DEMONSTRATES: A submitter record referenced from the header.
+0 @R1@ REPO
+1 NAME The National Archives
+1 ADDR Kew
+2 ADR1 Kew
+2 CITY Richmond
+2 POST TW9 4DU
+2 CTRY United Kingdom
+1 PHON +44 20 8876 3444
+1 EMAIL enquiry@nationalarchives.gov.uk
+1 WWW https://www.nationalarchives.gov.uk
+1 NOTE DEMONSTRATES: A repository with a structured postal address, a telephone number, an email address, and a web address.
+0 @R2@ REPO
+1 NAME Staging Repository B
+1 NOTE DEMONSTRATES: A repository that states no postal address.
+0 @S1@ SOUR
+1 AUTH Church of England
+1 TITL Parish Register of St Marylebone
+1 ABBR PR-Marylebone
+1 PUBL London Metropolitan Archives, 1990
+1 REPO @R1@
+2 CALN PR/1960/MAR
+2 MEDI Book
+1 OBJE @M_PDF@
+1 NOTE DEMONSTRATES: A source with an authority, a title, an abbreviation, a publication statement, a repository citation carrying a call number and a media type, and an attached media object.
+0 @S2@ SOUR
+1 AUTH U.S. Bureau of the Census
+1 TITL 1930 United States Federal Census
+1 ABBR 1930 US Census
+1 OBJE @M_MANIFEST@
+1 NOTE DEMONSTRATES: A source that states no repository citation.
+0 @S3@ SOUR
+1 AUTH The National Archives
+1 TITL Index to Certificates of Naturalisation
+1 ABBR HO 409 Naturalisation Index
+1 PUBL The National Archives, Kew, 1980.
+1 REPO @R1@
+2 CALN HO 409/18429
+2 MEDI Index Card
+1 NOTE DEMONSTRATES: A source with an authority, title, repository citation with call number, and media type.
+0 @S4@ SOUR
+1 AUTH Ministry of Defence
+1 TITL British Army Service Records
+1 ABBR Army Service Records
+1 PUBL Army Personnel Centre, Glasgow, 1995
+1 REPO @R1@
+2 CALN APC/HD/1992/14
+2 MEDI Document
+1 NOTE DEMONSTRATES: A military record source with repository and call number.
+0 @S5@ SOUR
+1 AUTH General Register Office
+1 TITL England and Wales 1939 National Register
+1 ABBR 1939 Register
+1 PUBL General Register Office, Southport, 1939
+1 REPO @R1@
+2 CALN RG 101/0142B
+1 NOTE DEMONSTRATES: A census source linked to a repository with multiple tags.
+0 @S6@ SOUR
+1 AUTH The London Gazette
+1 TITL London Gazette Announcements, 1950-1995
+1 ABBR London Gazette
+1 PUBL Her Majesty's Stationery Office, London, 1995
+1 REPO @R2@
+2 CALN LG/1950-1995
+1 NOTE DEMONSTRATES: A source linked to a repository that states no postal address or name.
+0 @S7@ SOUR
+1 AUTH Diocese of London
+1 TITL Diocese of London Marriage Licences
+1 ABBR Lond. Marr. Lic.
+1 PUBL London Metropolitan Archives, 1990
+1 REPO @R1@
+2 CALN DL/A/D/1956
+1 NOTE DEMONSTRATES: A church record source with a diocesan archive call number.
+0 @S8@ SOUR
+1 TITL Montréal City Directory, 1965
+1 ABBR Montréal Directory 1965
+1 PUBL John Lovell & Son, Montréal, 1965
+1 NOTE DEMONSTRATES: A directory source with accented letters and no repository.
+0 @S9@ SOUR
+1 AUTH Dominion Bureau of Statistics
+1 TITL Canadian Federal Census of 1951
+1 ABBR 1951 Canada Census
+1 PUBL Ottawa, Dominion Bureau of Statistics, 1951
+1 NOTE DEMONSTRATES: A census source with no repository citation.
+0 @S10@ SOUR
+1 AUTH Ministry of Defence
+1 TITL Restricted Personnel Dossier
+1 ABBR MOD Dossier
+1 PUBL Confidential Archive, Whitehall, 1995
+1 NOTE DEMONSTRATES: A source marked private to verify source privacy filtering and empty-tag pruning.
+0 @S11@ SOUR
+1 AUTH FamilyTreeDNA
+1 TITL Autosomal DNA Match Report: Müller-Bennett Cluster
+1 ABBR DNA Müller-Bennett
+1 PUBL FamilyTreeDNA, Houston, TX, 2023
+1 NOTE DEMONSTRATES: A source supporting a DNA-proven relationship with no documentary paper trail.
+0 @S13@ SOUR
+1 AUTH General Register Office
+1 TITL General Register Office Birth Index, 1960
+1 ABBR GRO Birth Index 1960
+1 PUBL General Register Office, Southport, 1960
+1 REPO @R1@
+2 CALN RG 42/5c
+1 NOTE DEMONSTRATES: A civil birth registration source cited with a citation note.
+0 @S14@ SOUR
+1 AUTH Royal Borough of Kensington and Chelsea
+1 TITL Kensington and Chelsea Electoral Register, 1990-2024
+1 ABBR K&C Electoral Register
+1 PUBL Kensington Central Library, Local Studies, 2024
+1 NOTE DEMONSTRATES: An electoral register source supporting a residential address.
+0 @S15@ SOUR
+1 AUTH Standesamt I Berlin
+1 TITL Berlin Standesamt Marriage Register, 1922
+1 ABBR Standesamt Berlin 1922
+1 PUBL Landesarchiv Berlin, 1922
+1 NOTE DEMONSTRATES: A German civil marriage register supporting a 1922 Berlin marriage.
+0 @M_BERGER@ OBJE
+1 FILE media/Peter_Joseph_Berger_Family_1849.jpg
+2 FORM jpg
+1 TITL Müller Family Group, 1922
+1 NOTE DEMONSTRATES: Main portrait, landscape thumbnailing, oversized downscaling, crop box, gallery deduplication across person and family references, viewer zoom and pan.
+0 @M_WEBP@ OBJE
+1 FILE media/Portrait_de_Madeleine_Zillhardt_(Breslau,_Musée_d'Orsay,_Paris).webp
+2 FORM webp
+1 TITL Clara Schmidt, c. 1925
+1 NOTE DEMONSTRATES: WebP format validation; verifies no style="width: 0px" emission when GdkPixbuf lacks a WebP loader.
+0 @M_GIF@ OBJE
+1 FILE media/Animated glider emblem.gif
+2 FORM gif
+1 TITL Conway Glider Emblem Animation
+1 NOTE DEMONSTRATES: GIF MIME handling, animation preservation, and URL space encoding as %20 in href and src attributes.
+0 @M_MANIFEST@ OBJE
+1 FILE media/1930_US_Census_with_Alma_White.jpg
+2 FORM jpg
+1 TITL 1930 US Census Sheet (Müller Household)
+1 NOTE DEMONSTRATES: High-resolution oversized image handling for a 1930 US Census sheet; verifies unmodified file copying and complete image viewer display.
+0 @M_VIDEO@ OBJE
+1 FILE media/Arrivée_d'un_train_à_Perrache_-_Court_métrage_1896.webm.480p.vp9.mp4
+2 FORM mp4
+1 TITL Arrivée d'un train à Perrache, 1896
+1 NOTE DEMONSTRATES: Video MIME handling for the 1896 Lumière train film, document and video fallback icon at intentional size, and direct link to the copied file.
+0 @M_AUDIO@ OBJE
+1 FILE media/Cascading_arpeggios_on_celesta_from_Sugar_Plum_Fairy.mp3
+2 FORM mp3
+1 TITL Cascading Arpeggios on Celesta
+1 NOTE DEMONSTRATES: Audio MIME handling for a celesta arpeggios recording, document and audio fallback icon at intentional size, and direct link to the copied file.
+0 @M_GIOCONDA@ OBJE
+1 FILE media/La_Gioconda,_Leonardo_Da_Vinci.jpg
+2 FORM jpg
+1 TITL La Gioconda, Leonardo Da Vinci
+1 NOTE DEMONSTRATES: Private media filtering (must vanish completely from generated HTML, gallery strips, and output folders during a privacy run).
+0 @M_MULLER@ OBJE
+1 FILE media/Portrait_of_Émile_Muller_1864_(transparent).png
+2 FORM png
+1 TITL Johann Wolfgang Müller
+1 NOTE DEMONSTRATES: Aspect ratio preservation, tall scaling, and alpha transparency preservation in thumbnails (verifying the background does not render black).
+0 @M_NODESC@ OBJE
+1 FILE media/Sherlock_Holmes_-_The_Man_with_the_Twisted_Lip_(colored).jpg
+2 FORM jpg
+1 NOTE DEMONSTRATES: Untitled media record verifying a non-empty alt attribute and a Document caption fallback when the title is blank.
+0 @M_CORRUPT@ OBJE
+1 FILE media/Sherlock_Holmes_-_The_Man_with_the_Twisted_Lip_(corrupted).jpg
+2 FORM jpg
+1 TITL Corrupted Image Header Test
+1 NOTE DEMONSTRATES: Corrupted JPEG header verifying image_size fails safely without crashing and does not emit style="width: 0px".
+0 @M_PDF@ OBJE
+1 FILE media/Case_of_twins_-_question_of_primogeniture_(IA_b30565042).pdf
+2 FORM pdf
+1 TITL St Marylebone Parish Register Extract, 1861
+1 NOTE DEMONSTRATES: PDF document branch handling for a 1-page 1861 primogeniture pamphlet, preview fallback icon at intentional size, and direct link to the copied file.
+0 @M_TEXT@ OBJE
+1 FILE media/unicode_test.txt
+2 FORM txt
+1 TITL Unicode Test Characters Document
+1 NOTE DEMONSTRATES: Generic non-image plain-text handling, UTF-8 character preservation, and document icon fallback.
+0 @M_CJK@ OBJE
+1 FILE media/小野玄妙.jpg
+2 FORM jpg
+1 TITL Hanako Satō, 1956
+1 NOTE DEMONSTRATES: CJK character path preservation and UTF-8 URL encoding in href and src attributes.
+0 @M_FLOWERS_NG@ OBJE
+1 FILE media/A_Vase_of_Flowers_NG_1883_.png
+2 FORM png
+1 TITL A Vase of Flowers by Jean-Baptiste Siméon Chardin
+1 NOTE DEMONSTRATES: Unused media object (present in the media table but unreferenced by any person, event, family, or place; appears only when the unused media option is enabled).
+0 @M_MISSING@ OBJE
+1 FILE media/missing_file.jpg
+2 FORM jpg
+1 TITL Deliberately Missing Media File
+1 NOTE DEMONSTRATES: Intentionally absent on disk; verifies the MissingImage notice and the stats count increment with zero broken <img> 404 tags on portraits or the viewer.
+0 @M_DJVU@ OBJE
+1 FILE media/Cyclopaedia_of_English_Literature_1844_Volume_1_page_548.djvu
+2 FORM djvu
+1 TITL History and Map of Danzig, 1844
+1 NOTE DEMONSTRATES: DjVu document handling; renders a document icon and direct open/download link rather than a broken browser image tag.
+0 @I1@ INDI
+1 NAME Hans Jürgen /Müller/
+1 SEX M
+1 NAME Dr. Hans Jürgen /Müller/ Sr.
+2 TYPE aka
+2 NPFX Dr.
+2 NSFX Sr.
+2 DATE AFT 1930
+1 BIRT
+2 DATE 01 JAN 1900
+2 PLAC Berlin, Germany
+3 MAP
+4 LATI 52.5200
+4 LONG 13.4050
+1 EDUC Friedrich-Wilhelms-Universität zu Berlin (Medicine)
+2 DATE BET OCT 1918 AND JUL 1922
+2 PLAC Berlin, Germany
+1 GRAD Dr. med.
+2 DATE 1923
+2 PLAC Berlin, Germany
+1 OCCU Medical researcher and physician
+2 DATE FROM 1924 TO 1965
+1 CENS
+2 DATE 14 APR 1930
+2 PLAC New York, New York, USA
+2 OBJE @M_MANIFEST@
+2 SOUR @S2@
+3 PAGE Sheet 4B
+1 DEAT
+2 DATE 31 DEC 1970
+2 PLAC Berlin, Germany
+1 FAMC @F41@
+1 FAMS @F1@
+1 FAMS @F8@
+1 OBJE @M_WEBP@
+1 OBJE @M_BERGER@
+1 OBJE @M_GIF@
+1 OBJE @M_TEXT@
+1 NOTE DEMONSTRATES: Birth name as primary with prefix and suffix on a dated alternate name, accented characters, birth and death places that share one coordinated place record, and four media references.
+0 @I2@ INDI
+1 NAME Élodie-Marie /O'Connor/
+1 SEX F
+1 BIRT
+2 DATE ABT 1902
+2 PLAC Montréal, Québec, Canada
+1 DEAT
+2 DATE ABT 1938
+2 PLAC Montréal, Québec, Canada
+1 FAMS @F1@
+1 NOTE DEMONSTRATES: Approximate dates, an apostrophe in the surname, and a place name with accents and no coordinates.
+0 @I3@ INDI
+1 NAME Johann Wolfgang /Müller/
+1 SEX M
+1 BIRT
+2 DATE 15 MAY 1925
+2 PLAC Berlin, Germany
+1 OCCU Architectural historian
+2 DATE FROM 1954 TO 1990
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 20 AUG 2005
+1 FAMC @F1@
+1 FAMS @F2@
+1 FAMS @F3@
+1 OBJE @M_MULLER@
+1 NOTE DEMONSTRATES: A person with two unions recorded as two family records, and a media reference to the transparent portrait PNG.
+0 @I4@ INDI
+1 NAME Klara /Müller/
+1 SEX F
+1 BIRT
+2 DATE 10 OCT 1928
+2 PLAC Berlin, Germany
+1 BURI
+2 DATE 12 MAR 2010
+2 PLAC London, Greater London, England, United Kingdom
+3 MAP
+4 LATI 51.5074
+4 LONG -0.1278
+1 FAMC @F1@
+1 FAMS @F4@
+1 NOTE DEMONSTRATES: A person with a burial event and no death event.
+0 @I5@ INDI
+1 NAME 花子 /佐藤/
+1 SEX F
+1 NAME Hanako /Satō/
+2 TYPE aka
+1 BIRT
+2 DATE 03 MAR 1930
+2 PLAC Tokyo, Japan
+3 MAP
+4 LATI 35.6762
+4 LONG 139.6503
+1 OCCU Ceramic conservator
+2 DATE FROM 1953 TO 1995
+1 OBJE @M_CJK@
+1 FAMS @F2@
+1 NOTE DEMONSTRATES: A primary name written in Kanji with an alternative name written in Latin characters using a macron.
+0 @I6@ INDI
+1 NAME ليلى /المنصور/
+1 SEX F
+1 NAME Layla /Al-Mansoor/
+2 TYPE aka
+1 BIRT
+2 DATE 22 JUL 1935
+2 PLAC 22 Königsallee, Grunewald, Berlin, Germany
+3 MAP
+4 LATI 52.4878
+4 LONG 13.2665
+1 FAMS @F3@
+1 NOTE DEMONSTRATES: A primary name written in Arabic script with a right-to-left order and a western alternative name.
+0 @I7@ INDI
+1 NAME Alexander Sebastian /Müller/
+2 NICK Alex
+2 SOUR @S1@
+3 PAGE Baptismal register margin note
+2 NOTE DEMONSTRATES: A note attached to a personal name.
+1 SEX M
+1 NAME Alex /Miller/
+2 TYPE aka
+1 NAME "Alex" & <Test> /Müller/
+2 TYPE test
+1 BIRT
+2 DATE 12 JAN 1960
+2 PLAC London, Greater London, England, United Kingdom
+2 OBJE @M_MANIFEST@
+2 SOUR @S1@
+3 PAGE p. 12, entry 4
+3 DATA
+4 DATE 12 JAN 1960
+4 TEXT Date of birth noted in margin of baptism entry (baptised 20 Jan 1960).
+2 SOUR @S13@
+3 PAGE Marylebone, Vol. 5c, p. 418
+3 NOTE DEMONSTRATES: A citation that carries a note instead of a text.
+1 BAPM
+2 DATE 20 JAN 1960
+2 PLAC London, Greater London, England, United Kingdom
+1 EDUC University of Oxford (Philosophy and Modern Languages)
+2 DATE BET OCT 1978 AND JUN 1982
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 GRAD BA (Hons) in Philosophy and Modern Languages
+2 DATE 15 JUN 1982
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+3 MAP
+4 LATI 51.7520
+4 LONG -1.2577
+1 EDUC McGill University (Linguistics)
+2 DATE BET SEP 1982 AND MAY 1986
+2 PLAC Montréal, Québec, Canada
+1 GRAD PhD in Linguistics
+2 DATE 30 MAY 1986
+2 PLAC Montréal, Québec, Canada
+1 OCCU Professor of Linguistics
+2 DATE FROM OCT 1986 TO 2020
+2 PLAC London, Greater London, England, United Kingdom
+2 SOUR @S6@
+3 PAGE Issue 52890, p. 6555
+1 RESI
+2 DATE AFT 1990
+2 PLAC London, Greater London, England, United Kingdom
+1 RETI Retired as Professor of Linguistics
+2 DATE 2020
+2 PLAC London, Greater London, England, United Kingdom
+1 EVEN Elected Fellow of the British Academy (FBA)
+2 TYPE Custom Achievement
+2 DATE 19 JUL 2012
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 31 DEC 2024
+2 PLAC London, Greater London, England, United Kingdom
+2 AGE 64y
+1 BURI
+2 DATE 05 JAN 2025
+2 PLAC London, Greater London, England, United Kingdom
+1 BAPL
+2 DATE 10 JUN 1975
+2 TEMP SLAKE
+2 STAT COMPLETED
+2 SOUR @S1@
+1 CONL
+2 DATE 15 JUN 1975
+2 TEMP SLAKE
+2 STAT COMPLETED
+1 ENDL
+2 DATE 20 OCT 1980
+2 TEMP SLAKE
+2 STAT COMPLETED
+1 SLGC
+2 FAMC @F2@
+2 DATE 01 JUL 1981
+2 TEMP SLAKE
+2 STAT COMPLETED
+1 ASSO @I16@
+2 RELA Godchild
+2 SOUR @S1@
+2 NOTE DEMONSTRATES: An association that states a relationship, a citation, and a note.
+1 ASSO @I17@
+2 RELA Witness
+1 ASSO @I3@
+2 RELA Family correspondence
+2 SOUR @S1@
+3 PAGE Vestry correspondence, 1986
+2 NOTE DEMONSTRATES: An ordinary family correspondence association that states a citation and a note.
+1 ASSO @I22@
+2 RELA DNA
+2 SOUR @S11@
+3 PAGE Segment Match Chr 4 & 7: 89.4 cM
+2 NOTE DEMONSTRATES: DNA-proven association where genetic evidence confirms a connection but no documentary proof exists.
+1 FAMC @F2@
+1 FAMS @F5@
+1 FAMS @F6@
+1 OBJE @M_NODESC@
+1 OBJE @M_VIDEO@
+1 OBJE @M_AUDIO@
+1 OBJE @M_CORRUPT@
+1 OBJE @M_MISSING@
+1 NOTE DEMONSTRATES: The kitchen sink record: every event kind, every ordinance, associations, five person media references, two event media references, and three notes.
+1 NOTE Paragraph one states the subject of this fixture and its place in the record set.
+2 CONT
+2 CONT Paragraph two follows an empty continuation line, so it opens a new paragraph.
+2 CONC  Its second sentence is joined by a continuation line.
+2 CONT Paragraph three closes the note after the joined text.
+1 NOTE Characters that markup must escape: & < > " ' plus Unicode: Æ Ø Å ß Ł Ż 花子 ليلى
+0 @I8@ INDI
+1 NAME Sophie /Müller/
+1 SEX F
+1 BIRT
+2 DATE 14 FEB 1965
+2 PLAC London, Greater London, England, United Kingdom
+1 OCCU Archivist
+2 DATE FROM 1988 TO 2025
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 FAMC @F2@
+1 NOTE DEMONSTRATES: A living person whose record states no media object.
+0 @I9@ INDI
+1 NAME Tariq /Al-Mansoor/
+1 SEX M
+1 BIRT
+2 DATE 01 SEP 1968
+2 PLAC 22 Königsallee, Grunewald, Berlin, Germany
+1 FAMC @F3@
+1 NOTE DEMONSTRATES: A living child of a union that records no marriage event.
+0 @I10@ INDI
+1 NAME Łukasz /Żółć-Østergaard/
+1 SEX M
+1 BIRT
+2 DATE 18 APR 1925
+2 PLAC Warsaw, Poland
+1 OCCU Marine engineer
+2 DATE FROM 1949 TO 1990
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 19 NOV 1999
+2 PLAC London, Greater London, England, United Kingdom
+1 NATU
+2 SOUR @S3@
+3 PAGE Certificate Index Card #18429
+1 FAMS @F4@
+1 NOTE DEMONSTRATES: A surname with Polish diacritics, a stroke letter, and a hyphen.
+0 @I11@ INDI
+1 NAME Zofia /Żółć-Østergaard/
+1 SEX F
+1 BIRT
+2 DATE 04 AUG 1962
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F4@
+1 FAMS @F5@
+1 NOTE DEMONSTRATES: A first cousin who is also the spouse of the kitchen sink subject.
+0 @I12@ INDI
+1 NAME Sakura //
+1 SEX F
+1 BIRT
+2 DATE 20 MAY 1946
+1 FAMS @F6@
+1 NOTE DEMONSTRATES: A mononym with an empty surname and no place of birth.
+0 @I13@ INDI
+1 NAME Maya /Müller/
+1 SEX F
+1 BIRT
+2 DATE 05 OCT 1990
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F5@
+1 NOTE DEMONSTRATES: A birth child of a union that also records a sealed spouse ordinance.
+0 @I14@ INDI
+1 NAME Lucia /Varga-Müller/
+1 SEX F
+1 NAME Leo /Varga-Müller/
+2 TYPE birth
+1 BIRT
+2 DATE 12 NOV 1992
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F5@
+2 PEDI adopted
+1 FAMC @F7@
+2 PEDI birth
+1 NOTE DEMONSTRATES: Two parent families (one adopted and one birth) and an affirmed name and gender with a private birth name.
+0 @I15@ INDI
+1 NAME Kai /Müller/
+1 SEX M
+1 BIRT
+2 DATE 01 JAN 2000
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F6@
+2 PEDI foster
+1 NOTE DEMONSTRATES: A foster child of a union that records no marriage event.
+0 @I16@ INDI
+1 NAME Nadia /Varga/
+1 SEX F
+1 CHR
+2 DATE 14 JUL 1970
+2 PLAC Budapest, Hungary
+1 OCCU Translator
+2 DATE FROM 1992 TO 2020
+2 PLAC London, Greater London, England, United Kingdom
+1 CREM
+2 DATE 02 FEB 2021
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F7@
+1 NOTE DEMONSTRATES: A person with a christening and a cremation, no birth, and no death, who is the single parent of a family.
+0 @I17@ INDI
+1 NAME 张伟 "Bobby" & <Test> /张/
+1 SEX M
+1 BIRT
+2 DATE 08 AUG 1965
+2 PLAC Beijing, China
+1 RESN privacy
+1 SOUR @S10@
+2 PAGE Dossier #X-882
+1 OBJE @M_GIOCONDA@
+1 NOTE DEMONSTRATES: A name with quotes, an ampersand, and angle brackets, a privacy restriction, a citation, and a media reference.
+0 @I18@ INDI
+1 NAME Isolated /Record/
+1 SEX U
+1 NOTE DEMONSTRATES: A person with no dates, no places, and no relations.
+0 @I19@ INDI
+1 NAME Clara /Schmidt/
+1 SEX F
+1 BIRT
+2 DATE 13 SEP 1905
+1 OCCU Piano teacher
+2 DATE FROM 1926 TO 1970
+1 DEAT
+2 DATE 20 MAY 1980
+1 FAMS @F8@
+1 OBJE @M_WEBP@
+1 NOTE DEMONSTRATES: A second spouse of Hans Jürgen Müller with no children (enrichment adds five places).
+0 @I20@ INDI
+1 NAME Arthur /Bennett/
+1 SEX M
+1 BIRT
+2 DATE 14 MAR 1932
+2 PLAC London, Greater London, England, United Kingdom
+1 OCCU Solicitor
+2 DATE FROM 1955 TO 1997
+2 PLAC London, Greater London, England, United Kingdom
+1 RETI Retired as solicitor
+2 DATE 1997
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 22 OCT 2008
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F9@
+1 SOUR @S5@
+2 PAGE Schedule 142/3
+1 NOTE DEMONSTRATES: A deceased father of the separate tree island that no relation links to the main subject.
+0 @I21@ INDI
+1 NAME Beatrice /Brooks/
+1 SEX F
+1 BIRT
+2 DATE 08 JUN 1935
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 19 NOV 2015
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F9@
+1 SOUR @S5@
+2 PAGE Schedule 142/8
+1 NOTE DEMONSTRATES: A deceased mother of the separate tree island, cited to the register schedule her own record states.
+0 @I22@ INDI
+1 NAME Clara /Bennett/
+1 SEX F
+1 BIRT
+2 DATE 03 APR 1958
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 11 FEB 2023
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F9@
+1 FAMS @F10@
+1 ASSO @I7@
+2 RELA DNA
+2 SOUR @S11@
+3 PAGE Segment Match Chr 4 & 7: 89.4 cM
+2 NOTE DEMONSTRATES: Reciprocal DNA association back-link to the kitchen sink subject.
+1 NOTE DEMONSTRATES: Deceased person in separate DNA-linked tree with reciprocal association to main subject.
+0 @I23@ INDI
+1 NAME Daniel /Carter/
+1 SEX M
+1 BIRT
+2 DATE 17 SEP 1961
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F10@
+1 SOUR @S6@
+2 PAGE Issue 53421, p. 14665
+1 NOTE DEMONSTRATES: A living husband whose record cites a newspaper announcement.
+0 @I24@ INDI
+1 NAME Hannah /Carter/
+1 SEX F
+1 BIRT
+2 DATE 09 DEC 1993
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F10@
+1 NOTE DEMONSTRATES: A living only child of a union whose wife is deceased.
+0 @I25@ INDI
+1 NAME Frederick /Foster/
+1 SEX M
+1 BIRT
+2 DATE 24 FEB 1970
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 EVEN Royal Corps of Signals (electronics technician; BTEC National Certificate)
+2 TYPE Military Service
+2 DATE FROM OCT 1988 TO AUG 1992
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+2 SOUR @S4@
+3 PAGE Service Record Book 4.
+1 EDUC BEng Electrical and Electronic Engineering
+2 DATE BET OCT 1992 AND JUN 1995
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 OCCU Electrical engineer
+2 DATE FROM OCT 1995
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 FAMS @F11@
+1 SOUR @S4@
+2 PAGE Service Record Book 4.
+1 NOTE DEMONSTRATES: A living spouse in a post-2019 civil union, cited to a military service record.
+0 @I26@ INDI
+1 NAME Eleanor /Davies/
+1 SEX F
+1 BIRT
+2 DATE 15 MAY 1972
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 FAMS @F11@
+1 NOTE DEMONSTRATES: A living spouse in a post-2019 civil union.
+0 @I27@ INDI
+1 NAME Thomas /Foster/
+1 SEX M
+1 BIRT
+2 DATE 30 JUN 2002
+2 PLAC Oxford, Oxfordshire, England, United Kingdom
+1 FAMC @F11@
+1 NOTE DEMONSTRATES: A living child of a living civil union.
+0 @I28@ INDI
+1 NAME Henrik /Hofmann/
+1 SEX M
+1 NAME Henri /Hoffman/
+2 TYPE aka
+2 DATE FROM 1965
+1 BIRT
+2 DATE 11 NOV 1942
+2 PLAC Berlin, Germany
+1 EMIG Emigrated to Canada
+2 DATE 04 DEC 1960
+2 PLAC Berlin, Germany
+1 IMMI Arrived in Canada
+2 DATE 14 DEC 1960
+2 PLAC Montréal, Québec, Canada
+1 OCCU Machinist
+2 DATE FROM 1961 TO 2007
+2 PLAC Montréal, Québec, Canada
+1 DEAT
+2 DATE 04 AUG 2018
+2 PLAC Montréal, Québec, Canada
+1 FAMS @F12@
+1 SOUR @S8@
+2 PAGE p. 302.
+1 NOTE DEMONSTRATES: Birth name as primary with a localised emigration name as a dated alternate name, and a death place that differs from the birth place, cited to a city directory.
+0 @I29@ INDI
+1 NAME Marie /Laurent/
+1 SEX F
+1 BIRT
+2 DATE 28 AUG 1945
+2 PLAC Montréal, Québec, Canada
+1 FAMS @F12@
+1 SOUR @S9@
+2 PAGE Sub-district 12, p. 8.
+1 NOTE DEMONSTRATES: A living wife cited to a census source that states no repository.
+0 @I30@ INDI
+1 NAME Lucas /Hoffman/
+1 SEX M
+1 BIRT
+2 DATE 16 JAN 1975
+2 PLAC Montréal, Québec, Canada
+1 FAMC @F12@
+1 NOTE DEMONSTRATES: A living child of a union that records accented place names.
+0 @I31@ INDI
+1 NAME Olivia /Parker/
+1 SEX F
+1 BIRT
+2 DATE 05 JUL 1985
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F13@
+1 NOTE DEMONSTRATES: A living spouse in a same-sex marriage.
+0 @I32@ INDI
+1 NAME Rachel /Wright/
+1 SEX F
+1 BIRT
+2 DATE 19 APR 1988
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F13@
+1 NOTE DEMONSTRATES: A living spouse in a same-sex marriage.
+0 @I33@ INDI
+1 NAME Samuel /Parker/
+1 SEX M
+1 BIRT
+2 DATE 02 MAY 2016
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F13@
+1 NOTE DEMONSTRATES: A young living child of a recent marriage.
+0 @I34@ INDI
+1 NAME Ragnar /Olsen/
+1 SEX M
+1 BIRT
+2 DATE 12 APR 1942
+2 PLAC Oslo, Norway
+1 EDUC Engineering exchange student
+2 DATE 1965
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE 03 NOV 2022
+2 PLAC Oslo, Norway
+1 FAMS @F14@
+1 NOTE DEMONSTRATES: Deceased father in a biological-only union with relationship None who was a 1965 exchange student in London, returned to Norway, and never took a DNA test.
+0 @I35@ INDI
+1 NAME Victoria /Taylor/
+1 SEX F
+1 BIRT
+2 DATE 19 JUN 1941
+1 DEAT
+2 DATE 14 AUG 2014
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F42@
+1 FAMS @F14@
+1 NOTE DEMONSTRATES: Deceased mother in a biological-only union with relationship None and first cousin of Johann Wolfgang Müller.
+0 @I36@ INDI
+1 NAME Claire /Taylor/
+1 SEX F
+1 BIRT
+2 DATE 08 MAY 1966
+1 FAMC @F14@
+1 NOTE DEMONSTRATES: Living child of a non-relationship union traced through DNA testing.
+0 @I42@ INDI
+1 NAME Paul /Müller/
+1 SEX M
+1 BIRT
+2 DATE ABT 1874
+2 PLAC Berlin, Germany
+1 OCCU Lithographic printer
+2 DATE FROM 1896 TO 1939
+1 EMIG Moved printing workshop to London
+2 DATE ABT 1919
+2 PLAC Berlin, Germany
+1 IMMI Settled in London
+2 DATE ABT 1919
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE ABT 1945
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F41@
+1 NOTE DEMONSTRATES: Father of Hans Jürgen Müller and Gertrud Müller, and grandfather of Johann Wolfgang Müller and Victoria Taylor.
+0 @I43@ INDI
+1 NAME Margarete /Müller/
+1 SEX F
+1 BIRT
+2 DATE ABT 1877
+2 PLAC Berlin, Germany
+1 DEAT
+2 DATE ABT 1952
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F41@
+1 NOTE DEMONSTRATES: Mother of Hans Jürgen Müller and Gertrud Müller, and grandmother of Johann Wolfgang Müller and Victoria Taylor.
+0 @I44@ INDI
+1 NAME Gertrud /Müller/
+1 SEX F
+1 BIRT
+2 DATE ABT 1905
+2 PLAC Berlin, Germany
+1 DEAT
+2 DATE ABT 1985
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMC @F41@
+1 FAMS @F42@
+1 NOTE DEMONSTRATES: Daughter of Paul Müller and Margarete Müller, sister of Hans Jürgen Müller, and mother of Victoria Taylor.
+0 @I45@ INDI
+1 NAME Thomas /Taylor/
+1 SEX M
+1 BIRT
+2 DATE ABT 1903
+2 PLAC London, Greater London, England, United Kingdom
+1 OCCU Civil servant
+2 DATE FROM 1925 TO 1968
+2 PLAC London, Greater London, England, United Kingdom
+1 DEAT
+2 DATE ABT 1978
+2 PLAC London, Greater London, England, United Kingdom
+1 FAMS @F42@
+1 NOTE DEMONSTRATES: Father of Victoria Taylor and husband of Gertrud Müller.
+0 @F41@ FAM
+1 HUSB @I42@
+1 WIFE @I43@
+1 CHIL @I1@
+1 CHIL @I44@
+1 MARR
+2 DATE 1898
+2 PLAC Berlin, Germany
+1 NOTE DEMONSTRATES: Paul and Margarete Müller are the parents of Hans Jürgen Müller and Gertrud Müller.
+0 @F42@ FAM
+1 HUSB @I45@
+1 WIFE @I44@
+1 CHIL @I35@
+1 MARR
+2 DATE 1932
+2 PLAC London, Greater London, England, United Kingdom
+1 NOTE DEMONSTRATES: Thomas Taylor and Gertrud Müller are the parents of Victoria Taylor.
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 MARR
+2 DATE 12 DEC 1922
+2 PLAC Berlin, Germany
+2 OBJE @M_BERGER@
+2 SOUR @S15@
+3 PAGE Register 1922, p. 44
+3 NOTE DEMONSTRATES: A family marriage citation carrying a page and a note.
+1 OBJE @M_BERGER@
+1 SOUR @S2@
+2 PAGE Household 18, Sheet 4B
+1 NOTE DEMONSTRATES: A completed union with two children and media references on the marriage and the union.
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I5@
+1 CHIL @I7@
+1 CHIL @I8@
+1 MARR
+2 DATE 05 MAY 1958
+2 TYPE Civil
+2 PLAC Tokyo, Japan
+3 MAP
+4 LATI 35.6762
+4 LONG 139.6503
+1 MARR
+2 DATE 10 MAY 1958
+2 TYPE Religious
+2 PLAC Tokyo, Japan
+1 NOTE DEMONSTRATES: A union with two marriage events that differ by descriptor and date.
+0 @F3@ FAM
+1 HUSB @I3@
+1 WIFE @I6@
+1 CHIL @I9@
+1 NOTE DEMONSTRATES: A union that records no marriage event.
+0 @F4@ FAM
+1 HUSB @I10@
+1 WIFE @I4@
+1 CHIL @I11@
+1 MARR
+2 DATE 14 MAY 1955
+2 PLAC London, Greater London, England, United Kingdom
+1 DIV
+2 DATE AFT 1975
+2 PLAC London, Greater London, England, United Kingdom
+1 NOTE DEMONSTRATES: A union with a London marriage and a 1970s divorce.
+0 @F5@ FAM
+1 HUSB @I7@
+1 WIFE @I11@
+1 CHIL @I13@
+1 CHIL @I14@
+1 MARR
+2 DATE 20 JUN 1988
+2 PLAC London, Greater London, England, United Kingdom
+2 SOUR @S1@
+3 PAGE Marriage entry 19
+1 SLGS
+2 DATE 01 JUL 1989
+2 TEMP SLAKE
+2 STAT COMPLETED
+2 SOUR @S1@
+1 NOTE DEMONSTRATES: A union with a marriage, a sealed spouse ordinance, and two children of different pedigree types.
+0 @F6@ FAM
+1 HUSB @I7@
+1 WIFE @I12@
+1 CHIL @I15@
+1 NOTE DEMONSTRATES: A second union of the kitchen sink subject that records no marriage event.
+0 @F7@ FAM
+1 WIFE @I16@
+1 CHIL @I14@
+1 NOTE DEMONSTRATES: A family with one parent and no husband.
+0 @F8@ FAM
+1 HUSB @I1@
+1 WIFE @I19@
+1 MARR
+2 DATE 14 FEB 1940
+2 PLAC Berlin, Germany
+1 NOTE DEMONSTRATES: A union with no children.
+0 @F9@ FAM
+1 HUSB @I20@
+1 WIFE @I21@
+1 CHIL @I22@
+1 MARR
+2 DATE 10 JUN 1956
+2 PLAC London, Greater London, England, United Kingdom
+2 SOUR @S1@
+3 PAGE Marriage entry 1956/214
+2 SOUR @S7@
+3 PAGE Licence Register 1956/4.
+1 NOTE DEMONSTRATES: A union of the separate tree island that the main subject reaches only through a DNA association.
+0 @F10@ FAM
+1 HUSB @I23@
+1 WIFE @I22@
+1 CHIL @I24@
+1 MARR
+2 DATE 15 MAY 1989
+2 PLAC London, Greater London, England, United Kingdom
+1 NOTE DEMONSTRATES: A union whose wife is deceased and whose husband is living.
+0 @F11@ FAM
+1 HUSB @I25@
+1 WIFE @I26@
+1 CHIL @I27@
+1 NOTE DEMONSTRATES: A living post-2019 opposite-sex civil union in Oxford with one child.
+0 @F12@ FAM
+1 HUSB @I28@
+1 WIFE @I29@
+1 CHIL @I30@
+1 MARR
+2 DATE 12 OCT 1968
+2 PLAC Montréal, Québec, Canada
+1 NOTE DEMONSTRATES: A marriage whose place states accented names and no coordinates.
+0 @F13@ FAM
+1 HUSB @I31@
+1 WIFE @I32@
+1 CHIL @I33@
+1 MARR
+2 DATE 24 AUG 2015
+2 PLAC London, Greater London, England, United Kingdom
+1 NOTE DEMONSTRATES: A living same-sex marriage in London with one child.
+0 @F14@ FAM
+1 HUSB @I34@
+1 WIFE @I35@
+1 CHIL @I36@
+0 TRLR

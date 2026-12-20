@@ -1,0 +1,5 @@
+Genealogy Unicode Stress Test
+Umlauts: Müller, Żółć, Østergaard
+CJK: 佐藤, 花子, 漢字
+Arabic: ليلى المنصور
+Special: Alex "The Great" & <Test>

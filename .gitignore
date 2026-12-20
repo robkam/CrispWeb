@@ -1,0 +1,49 @@
+# User scratchpads and Windows shortcuts
+*.txt
+*.ged
+*.lnk
+scratch/
+
+# Gramps tree and package files
+*.gramps
+*.gpkg
+*.gpkg.media/
+
+# Track test fixture files despite the ignores above
+!test/coverage.ged
+!test/coverage.gramps
+!test/media/unicode_test.txt
+
+# Python environments, bytecode, and tool caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Compiled translation catalogs (build artifacts)
+addon/locale/
+
+# Windows system artifacts
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / IDE directories
+*.kate-swp
+.vscode/
+.idea/
+
+# Temporary, backup, log, and archive files
+*.tmp
+*.bak
+*.orig
+*~
+*.log
+*.zip
+*.tar.gz
+
+# Local environment files
+.env
+.env.*

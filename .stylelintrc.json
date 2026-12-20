@@ -1,0 +1,15 @@
+{
+  "extends": ["stylelint-config-recommended"],
+  "rules": {
+    "color-hex-length": "long",
+    "color-named": "never",
+    "declaration-block-no-duplicate-properties": [
+      true,
+      {
+        "ignore": ["consecutive-duplicates-with-different-values"]
+      }
+    ],
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": null
+  }
+}
