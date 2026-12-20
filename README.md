@@ -24,6 +24,8 @@ Both demos use fictitious people, places, and dates, and share the same random p
 
 ## Installation and use
 
+Download the latest release archive, [CrispWeb.addon.tgz](https://github.com/robkam/CrispWeb/releases/latest/download/CrispWeb.addon.tgz), from the [latest release](https://github.com/robkam/CrispWeb/releases/latest).
+
 See [addon/README.md](addon/README.md) for installation, report options, and site generation.
 
 The [user guide](docs/user_guide.md) is the end-user reference. It states every option of the report dialog in the order the tabs appear, with the default and the effect of each one, and it walks through the tasks that come up most often: protecting the privacy of living family, handling photographs and media files, and publishing the site.
