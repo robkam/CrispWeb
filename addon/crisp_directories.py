@@ -1375,7 +1375,7 @@ class CrispEventPages(CrispRecordMixin, CrispBasePage, EventPages):
         """
         Renders the event directory. Every event type resolves into one
         card beneath a jump chip of the type bar, and every record
-        appears once, linked through the date of the event.
+        appears once, linked by its type and date.
         """
         self._crisp_init(report, the_lang, the_title)
         self.uplink = False
@@ -1456,7 +1456,9 @@ class CrispEventPages(CrispRecordMixin, CrispBasePage, EventPages):
         for event, event_handle, participants in sorted(
             records, key=lambda entry: self._event_sort_key(entry[0])
         ):
-            roster += self._event_row(event, event_handle, participants)
+            roster += self._event_row(
+                event, event_handle, participants, label
+            )
         return section
 
     def _event_sort_key(self, event):
@@ -1467,18 +1469,25 @@ class CrispEventPages(CrispRecordMixin, CrispBasePage, EventPages):
         date_text = self.rlocale.get_date(event.get_date_object())
         return self.rlocale.sort_key(date_text or "")
 
-    def _event_row(self, event, event_handle, participants):
+    def _event_row(
+        self, event, event_handle, participants, type_label
+    ):
         """
-        Returns one row of an event card: the date of the event as the
-        link of its page, the place of the event, its description, and
-        its participants.
+        Returns one row of an event card: the type and date of the event
+        as the link of its page, the place of the event, its
+        description, and its participants.
         """
         card = Html("li", class_="crisp-event-card")
 
-        date_text = self.rlocale.get_date(event.get_date_object())
+        link_text = type_label
+        date = event.get_date_object()
+        if date and date is not Date.EMPTY:
+            date_text = self.rlocale.get_date(date)
+            if date_text:
+                link_text = (link_text + " " + date_text).strip()
         card += Html(
             "a",
-            html_escape(date_text) if date_text else self._("Event"),
+            html_escape(link_text),
             href=self._event_url(event_handle),
             class_="crisp-event-type",
             inline=True,

@@ -2756,12 +2756,19 @@ class CrispBasePage(BasePage):
         return super().get_name(person, maiden_name)
 
     def new_person_link(
-        self, person_handle, uplink=False, person=None, name_style=None
+        self,
+        person_handle,
+        uplink=False,
+        person=None,
+        name_style=None,
+        link_prefix="",
     ):
         """
         Creates the link of a person. A record that the living filter
         redacts states the translated Living label of the page locale
-        rather than the name that the report cached for the site.
+        rather than the name that the report cached for the site. A link
+        prefix leads the address of a page that sits beneath the folders
+        of the calendar.
         """
         result = self.report.obj_dict.get(Person, {}).get(person_handle)
         if result is None:
@@ -2793,6 +2800,8 @@ class CrispBasePage(BasePage):
             gid_html = ""
         if link != "":
             url = self.report.build_url_fname(link, uplink=uplink)
+            if link_prefix:
+                url = link_prefix + url
             hyper = Html("a", name, gid_html, href=url, inline=True)
         else:
             hyper = name + str(gid_html)
@@ -3233,16 +3242,155 @@ class CrispBasePage(BasePage):
         )
         return page, head, body, outerwrapper
 
+    def _crisp_footer_credit(self, cal=0):
+        """
+        Returns the closing scope paragraph of a page footer, or None
+        when a person filter's Filter Person is not part of the site.
+        The wording follows the Footer line wording option: Shows
+        restates the Filter choice, Created for leads with the Filter
+        Person or the filter name, and Custom text states the custom
+        text alone, falling back to the Shows wording when empty. A
+        page of the calendar prefixes a person link with the folders
+        that separate it from the root of the site.
+        """
+        options = self.report.options
+        style = options.get("footer_style", "shows")
+        if style == "custom":
+            custom_text = options.get("footer_text", "") or ""
+            if custom_text:
+                return Html(
+                    "p",
+                    html_escape(custom_text),
+                    id="createdfor",
+                    inline=True,
+                )
+            style = "shows"
+        filter_number = int(options.get("filter", 0) or 0)
+        pid = options.get("pid", "")
+        prefix = ""
+        if cal > 0 and not getattr(self, "usecms", False):
+            sub_cal = cal + 1 if getattr(self, "the_lang", None) else cal
+            prefix = "/".join([".."] * sub_cal) + "/"
+        if style == "created":
+            if filter_number >= 5:
+                filter_name = self.report.filter.get_name(self.rlocale)
+                return Html(
+                    "p",
+                    self._("Created for"),
+                    " ",
+                    html_escape(filter_name),
+                    id="createdfor",
+                    inline=True,
+                )
+            center = None
+            if pid:
+                center = self.r_db.get_person_from_gramps_id(pid)
+            present = bool(
+                center is not None
+                and center.get_handle()
+                in self.report.obj_dict.get(Person, {})
+            )
+            if not present:
+                return None
+            if filter_number == 0:
+                link = self.new_person_link(
+                    center.get_handle(),
+                    uplink=self.uplink,
+                    person=center,
+                    link_prefix=prefix,
+                )
+                return Html(
+                    "p",
+                    self._("Created for"),
+                    " ",
+                    link,
+                    id="createdfor",
+                    inline=True,
+                )
+            if not 1 <= filter_number <= 4:
+                return None
+            link = self.report.obj_dict[Person][center.get_handle()][0]
+            url = self.report.build_url_fname(link, uplink=self.uplink)
+            if prefix:
+                url = prefix + url
+            filter_name = self.report.filter.get_name(self.rlocale)
+            linked = Html(
+                "a",
+                html_escape(filter_name),
+                href=url,
+                inline=True,
+            )
+            return Html(
+                "p",
+                self._("Created for"),
+                " ",
+                linked,
+                id="createdfor",
+                inline=True,
+            )
+        if filter_number == 0:
+            return Html(
+                "p",
+                self._("Shows the entire database"),
+                id="createdfor",
+                inline=True,
+            )
+        if filter_number >= 5:
+            filter_name = self.report.filter.get_name(self.rlocale)
+            return Html(
+                "p",
+                self._("Shows %s") % html_escape(filter_name),
+                id="createdfor",
+                inline=True,
+            )
+        center = None
+        if pid:
+            center = self.r_db.get_person_from_gramps_id(pid)
+        present = bool(
+            center is not None
+            and center.get_handle() in self.report.obj_dict.get(Person, {})
+        )
+        if not present:
+            return None
+        leads = {
+            1: self._("Shows descendants of"),
+            2: self._("Shows descendants and spouses of"),
+            3: self._("Shows ancestors of"),
+            4: self._("Shows people sharing an ancestor with"),
+        }
+        lead = leads.get(filter_number)
+        if lead is None:
+            return None
+        link = self.new_person_link(
+            center.get_handle(),
+            uplink=self.uplink,
+            person=center,
+            link_prefix=prefix,
+        )
+        return Html(
+            "p",
+            lead,
+            " ",
+            link,
+            id="createdfor",
+            inline=True,
+        )
+
     def write_footer(self, date, cal=0):
         """
         Returns the footer of a page as a landmark element rather than as
         a division, so a reader reaches the closing note of the page
         directly. A footer without an author states no empty copyright
-        paragraph.
+        paragraph. The footer credit option adds the scope line as the
+        last child of the footer.
         """
         self.author = self._crisp_author()
         footer = super().write_footer(date, cal=cal)
         _crisp_drop_empty_copyright(footer)
+        if self.report.options.get("footer_credit", False):
+            credit = self._crisp_footer_credit(cal=cal)
+            if credit is not None:
+                footer += credit
         if self.report.options.get("ext_links_new_tab", False):
             footer = _crisp_apply_ext_links_to_tree(footer)
         _crisp_settle_landmark(footer, "footer")
@@ -4557,7 +4705,7 @@ class CrispBasePage(BasePage):
         for candidate, heading in headings:
             if obj_class is candidate:
                 return heading
-        return self._("Connected records")
+        return self._("People and families")
 
     def _crisp_bkref_dna_source(self, obj_class, obj_handle):
         """

@@ -112,7 +112,7 @@ Inspect the diff (in VSCodium's Source Control view or via `git diff`) after eve
 
 ### Check the output in a browser
 
-AI agents cannot see the rendered page. After Builder runs `tools/audit_source.py` and syncs the plugin files to Gramps, rebuild a test site, run `tools/audit_output.py`, and check the page across:
+AI agents cannot see the rendered page. After Builder runs `tools/audit_source.py` and syncs the plugin files to Gramps, close and reopen Gramps after the sync: a running Gramps window keeps the report module it loaded in memory, so the dialog and the generated pages keep the previous code until restart. Then rebuild a test site, run `tools/audit_output.py`, and check the page across:
 
 - at least two browser engines (for example, Chromium and Firefox)
 - light mode and OS dark mode

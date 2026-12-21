@@ -62,6 +62,7 @@ from gramps.gen.plug.menu import (
     MediaOption,
     NoteOption,
     NumberOption,
+    PersonOption,
     StringOption,
 )
 from gramps.gen.proxy import LivingProxyDb
@@ -727,6 +728,10 @@ class _CrispAutoHideEnumOption(EnumeratedListOption):
     """An enumerated option whose row leaves the tab while it is off."""
 
 
+class _CrispPersonOption(PersonOption):
+    """A person option whose picker lists every person of the tree."""
+
+
 def _crisp_rebuild_string_option(option):
     """Restates a string option as one whose row hides when inactive."""
     rebuilt = _CrispAutoHideStringOption(
@@ -751,12 +756,16 @@ try:
     from gramps.gui.plug._guioptions import (
         GuiEnumeratedListOption,
         GuiNumberOption,
+        GuiPersonOption,
         GuiStringOption,
     )
+    from gramps.gui.selectors import SelectorFactory
 except ImportError:  # pragma: no cover - a console session states no form
     GuiEnumeratedListOption = None
     GuiNumberOption = None
+    GuiPersonOption = None
     GuiStringOption = None
+    SelectorFactory = None
 
 
 def _crisp_suppress_wheel_mutation(dialog):
@@ -842,6 +851,42 @@ if GuiNumberOption is not None:
 
 else:  # pragma: no cover - a console session states no option dialog
     _CrispGuiNumberOption = None
+
+if GuiPersonOption is not None and SelectorFactory is not None:
+
+    class _CrispGuiPersonOption(GuiPersonOption):
+        """
+        A person option widget whose person button lists every person of
+        the tree and opens the selector on the stored person.
+        """
+
+        def _GuiPersonOption__get_person_clicked(self, obj):
+            """
+            Opens the person selector on the whole tree with the stored
+            person as its default row, and keeps the chosen person in
+            the option.
+            """
+            option = self._GuiPersonOption__option
+            dbstate = self._GuiPersonOption__dbstate
+            db = self._GuiPersonOption__db
+            uistate = self._GuiPersonOption__uistate
+            track = self._GuiPersonOption__track
+            gid = option.get_value()
+            stored = db.get_person_from_gramps_id(gid) if gid else None
+            default = stored.get_handle() if stored else None
+            select_class = SelectorFactory("Person")
+            sel = select_class(
+                dbstate,
+                uistate,
+                track,
+                title=_("Select a person for the report"),
+                default=default,
+            )
+            person = sel.run()
+            self._GuiPersonOption__update_person(person)
+
+else:  # pragma: no cover - a console session states no option dialog
+    _CrispGuiPersonOption = None
 
 
 class _CrispAutoHideMixin:
@@ -971,11 +1016,15 @@ _CRISP_PRUNED_OPTIONS = {
     "citationreferents",
     "coordinates",
     "css",
+    "footernote",
     "googlemapkeyhelp",
     "graphgens",
+    "headernote",
+    "linkhome",
     "navigation",
     "ol_version",
     "phpnote",
+    "reference_sort",
     "securesite",
     "showbirth",
     "showdeath",
@@ -1026,6 +1075,44 @@ def _crisp_prune_menu_options(menu, names_to_prune):
             del options_map[cat]
 
 
+def _crisp_relocate_menu_option(menu, name, category, after=None):
+    """
+    Moves a registered option into another category of the menu, or to
+    the top of its own category, so a dialog states related settings
+    side by side. The helper reads the option map of the menu directly,
+    as _crisp_prune_menu_options does. A named anchor places the option
+    directly after that anchor; without an anchor the option leads the
+    category.
+    """
+    options_map = getattr(menu, "_Menu__options", None)
+    if not isinstance(options_map, dict):
+        return
+    entry = None
+    for cat in list(options_map.keys()):
+        rows = options_map[cat]
+        for index, row in enumerate(rows):
+            if row[0] == name:
+                entry = rows.pop(index)
+                break
+        if entry is not None:
+            break
+    if entry is None:
+        return
+    target = options_map.get(category)
+    if target is None:
+        options_map[category] = [entry]
+        return
+    if after is None:
+        target.insert(0, entry)
+        return
+    insert_at = len(target)
+    for index, row in enumerate(target):
+        if row[0] == after:
+            insert_at = index + 1
+            break
+    target.insert(insert_at, entry)
+
+
 class CrispWebOptions(NavWebOptions):
     """
     Options class providing the depth controls of the Crisp trees and the
@@ -1050,8 +1137,13 @@ class CrispWebOptions(NavWebOptions):
         longer name a row of the current tree. A saved row number can
         exceed a smaller tree after the report is opened against another
         family tree, and the upstream heatmap widgets reject such a row.
+        The header and footer note options of the pruned Page Generation
+        rows are emptied, so a saved note never reaches a page.
         """
         super().load_previous_values()
+        self._crisp_clear_page_note_options()
+        self._crisp_force_reference_sort()
+        self._crisp_force_linkhome_off()
         database = self._crisp_db
         event_rows = len(
             [name[1] for name in EventType._DATAMAP]
@@ -1116,6 +1208,38 @@ class CrispWebOptions(NavWebOptions):
         if self._crisp_contact_entries:
             self._crisp_sync_contact_availability()
 
+    def _crisp_clear_page_note_options(self):
+        """
+        Empties the HTML user header and footer notes of the pruned Page
+        Generation rows, so the report states both options as empty
+        strings whether the dialog starts fresh or restores a saved run.
+        """
+        for option_name in ("headernote", "footernote"):
+            option = self.menu.get_option_by_name(option_name)
+            if option is not None:
+                option.set_value("")
+
+    def _crisp_force_reference_sort(self):
+        """
+        States the fixed ordering of the record lists that a page shows
+        beneath a record. The switch of the Narrative Web report leaves
+        the dialog, so a saved run never restores the roles of the old
+        ordering, and every list states the life years of its people.
+        """
+        option = self.menu.get_option_by_name("reference_sort")
+        if option is not None:
+            option.set_value(True)
+
+    def _crisp_force_linkhome_off(self):
+        """
+        Disables the inherited linkhome option, so the inherited
+        Narrative Web footer never prints its own footer line and the
+        footer credit of the report states the scope line instead.
+        """
+        option = self.menu.get_option_by_name("linkhome")
+        if option is not None:
+            option.set_value(False)
+
     def add_menu_options(self, menu):
         """
         States the option tab of the report. The controls that state no
@@ -1147,6 +1271,7 @@ class CrispWebOptions(NavWebOptions):
         heatmaps_opt = self._crisp_configure_inherited_options(menu)
         self._crisp_add_crisp_tab_options(menu, _("Crisp Options"))
         self._crisp_add_identity_options(menu, _("Site Identity"))
+        _crisp_relocate_menu_option(menu, "title", _("Site Identity"))
         self._crisp_add_contact_options(menu, _("Contact"), map_proxy)
         self._crisp_add_place_map_options(menu, map_proxy, heatmaps_opt)
         self._crisp_promote_tabs(menu)
@@ -1186,17 +1311,31 @@ class CrispWebOptions(NavWebOptions):
             )
         if _CrispGuiNumberOption is not None:
             pmgr.register_option(NumberOption, _CrispGuiNumberOption)
+        if _CrispGuiPersonOption is not None:
+            pmgr.register_option(_CrispPersonOption, _CrispGuiPersonOption)
 
     def _crisp_configure_inherited_options(self, menu):
         """
         States the purpose of the inherited NarrativeWeb options of the
-        report and returns the Include heatmap pages option that the
-        Place Map tab follows.
+        report, keeps the Filter Person available while the relationship
+        card or the footer credit needs the person, and returns the
+        Include heatmap pages option that the Place Map tab follows.
         """
         usecal_opt = menu.get_option_by_name("usecal")
         heatmaps_opt = self._crisp_sync_heatmap_options(menu)
         self._crisp_state_option_help(menu)
+        self._crisp_state_language_options(menu)
+        self._crisp_state_record_options(menu)
         self._crisp_state_maiden_name_options(menu)
+        pid_opt = menu.get_option_by_name("pid")
+        if pid_opt is not None:
+            pid_opt.__class__ = _CrispPersonOption
+        self._crisp_add_footer_credit_option(menu)
+        self._crisp_state_filter_options(menu)
+        self._crisp_wire_filter_person_options(menu)
+        self._crisp_clear_page_note_options()
+        self._crisp_force_reference_sort()
+        self._crisp_force_linkhome_off()
 
         # The calendar inclusion toggle states its purpose, and the
         # birthday surname states how married women read on its entries.
@@ -1285,6 +1424,171 @@ class CrispWebOptions(NavWebOptions):
             opt = menu.get_option_by_name(opt_name)
             if opt is not None:
                 opt.set_help(help_text)
+
+    def _crisp_state_language_options(self, menu):
+        """
+        States the British English entry apart from the American one, so
+        the translation pickers name the two English locales apart.
+        """
+        for opt_name in (
+            "trans",
+            "lang2",
+            "lang3",
+            "lang4",
+            "lang5",
+            "lang6",
+        ):
+            opt = menu.get_option_by_name(opt_name)
+            if opt is None:
+                continue
+            items = []
+            for value, label in opt.get_items():
+                if value == "en_GB":
+                    label = label + " (UK)"
+                items.append((value, label))
+            opt.set_items(items)
+
+    def _crisp_add_footer_credit_option(self, menu):
+        """
+        Adds the footer credit option to the Report Options tab, directly
+        after the relationship switch, so the footer line of the site
+        sits beside the options that state its scope.
+        """
+        footer_credit = BooleanOption(
+            _("Add a footer line stating the site's scope"), False
+        )
+        footer_credit.set_help(
+            _(
+                "Adds one line at the end of every page footer stating "
+                "the scope of the site as the Filter choice states it. "
+                "The line links the Filter Person for the built-in person "
+                "filters and states a custom filter by name. The line is "
+                "left off when a person filter's Filter Person is not "
+                "part of the site."
+            )
+        )
+        menu.add_option(_("Report Options"), "footer_credit", footer_credit)
+        _crisp_relocate_menu_option(
+            menu, "footer_credit", _("Report Options"), after="relation"
+        )
+
+    def _crisp_state_record_options(self, menu):
+        """
+        States the label and the help text of the options that state a
+        relationship to the Filter Person and the Filter Person itself.
+        """
+        option_texts = {
+            "relation": (
+                _("Show each person's relationship to the Filter Person"),
+                _(
+                    "Adds a card on each person page saying how that "
+                    "person is related to the Filter Person. The card "
+                    "is left off when the Filter Person is hidden by "
+                    "the living or privacy settings."
+                ),
+            ),
+            "pid": (
+                _("Filter Person"),
+                _(
+                    "The person the report centres on. The filters "
+                    "under Filter are built around this person, and "
+                    "the relationship card and footer line name this "
+                    "person. Click the button to choose another "
+                    "person; the picker lists everyone in the tree, "
+                    "and typing a name in the search box narrows the "
+                    "list."
+                ),
+            ),
+        }
+        for opt_name, (label, help_text) in option_texts.items():
+            opt = menu.get_option_by_name(opt_name)
+            if opt is not None:
+                opt.set_label(label)
+                opt.set_help(help_text)
+
+    def _crisp_state_filter_options(self, menu):
+        """
+        Restates the five built-in Filter choices as the scope each one
+        states, and leaves the custom filters unchanged. The Filter
+        Person's name stays as the suffix of the four person filters.
+        The restatement follows the inherited filter update, so every
+        change of the Filter Person states the labels afresh.
+        """
+        filter_opt = menu.get_option_by_name("filter")
+        pid_opt = menu.get_option_by_name("pid")
+        if filter_opt is None:
+            return
+        filter_opt.set_help(
+            _(
+                "Select the filter that restricts the people who appear "
+                "on the site. Every built-in choice is built around the "
+                "Filter Person. The tree depth on the Crisp Options tab "
+                "shapes only the text tree on person pages, not the "
+                "people included by the filter."
+            )
+        )
+        targets = (
+            _("Shows the entire database"),
+            _("Shows descendants of %s"),
+            _("Shows descendants of %s and their spouses"),
+            _("Shows ancestors of %s"),
+            _("Shows people sharing an ancestor with %s"),
+        )
+
+        def restate_filter_items():
+            name = None
+            if pid_opt is not None:
+                pid = pid_opt.get_value()
+                if pid:
+                    person = self._crisp_db.get_person_from_gramps_id(pid)
+                    if person is not None:
+                        name = _nd.display(person)
+            rebuilt = []
+            for index, (value, label) in enumerate(
+                filter_opt.get_items()
+            ):
+                if index == 0:
+                    label = targets[0]
+                elif name and 1 <= index < len(targets):
+                    label = targets[index] % name
+                rebuilt.append((value, label))
+            filter_opt.set_items(rebuilt)
+
+        if pid_opt is not None:
+            pid_opt.connect("value-changed", restate_filter_items)
+        restate_filter_items()
+
+    def _crisp_wire_filter_person_options(self, menu):
+        """
+        Follows the Filter Person option with the filter and with the
+        relationship and footer credit options, so the person stays
+        available while the filter or either card needs the person. The
+        handler runs after the inherited filter handler, which disables
+        the person for the entire database filter.
+        """
+        filter_opt = menu.get_option_by_name("filter")
+        relation_opt = menu.get_option_by_name("relation")
+        footer_credit_opt = menu.get_option_by_name("footer_credit")
+        pid_opt = menu.get_option_by_name("pid")
+
+        def sync_filter_person():
+            if pid_opt is None:
+                return
+            enabled = bool(
+                (relation_opt is not None and relation_opt.get_value())
+                or (
+                    footer_credit_opt is not None
+                    and footer_credit_opt.get_value()
+                )
+            )
+            if not enabled and filter_opt is not None:
+                enabled = filter_opt.get_value() not in (None, "", 0)
+            pid_opt.set_available(enabled)
+
+        for option in (filter_opt, relation_opt, footer_credit_opt):
+            if option is not None:
+                option.connect("value-changed", sync_filter_person)
+        sync_filter_person()
 
     def _crisp_state_maiden_name_options(self, menu):
         """
@@ -1437,18 +1741,20 @@ class CrispWebOptions(NavWebOptions):
         States the ancestor tree options of the site and follows their
         availability with the inclusion of the tree.
         """
-        inc_ancestors = BooleanOption(_("Include ancestor tree"), True)
+        inc_ancestors = BooleanOption(
+            _("Ancestor tree on person pages"), True
+        )
         inc_ancestors.set_help(
             _(
                 "Include the collapsible ancestor text tree on "
-                "individual pages."
+                "person pages."
             )
         )
         menu.add_option(category, "inc_ancestors", inc_ancestors)
 
         # Ancestor depth option (2 to 12 generations, default 4)
         anc_depth = NumberOption(
-            _("Ancestor generations"),
+            _("Ancestor tree generations"),
             4,
             2,
             12,
@@ -1456,8 +1762,8 @@ class CrispWebOptions(NavWebOptions):
         )
         anc_depth.set_help(
             _(
-                "Number of generations to display in the collapsible "
-                "pedigree tree."
+                "Number of generations to display in the ancestor tree "
+                "on person pages."
             )
         )
         menu.add_option(category, "anc_depth", anc_depth)
@@ -1465,7 +1771,7 @@ class CrispWebOptions(NavWebOptions):
         open_ancestors = BooleanOption(_("Show ancestor tree open"), False)
         open_ancestors.set_help(
             _(
-                "Display the ancestor tree open on individual pages "
+                "Display the ancestor tree open on person pages "
                 "instead of closed under the band of its card."
             )
         )
@@ -1475,7 +1781,7 @@ class CrispWebOptions(NavWebOptions):
         anc_depth_opt = menu.get_option_by_name("anc_depth")
         open_ancestors_opt = menu.get_option_by_name("open_ancestors")
         ancestor_required = _(
-            "Requires 'Include ancestor tree' to be enabled."
+            "Requires 'Ancestor tree on person pages' to be enabled."
         )
 
         def sync_ancestor_options():
@@ -1486,7 +1792,7 @@ class CrispWebOptions(NavWebOptions):
                     anc_depth_opt.set_help(
                         _(
                             "Number of generations to display in the "
-                            "collapsible pedigree tree."
+                            "ancestor tree on person pages."
                         )
                     )
                 else:
@@ -1497,7 +1803,7 @@ class CrispWebOptions(NavWebOptions):
                     open_ancestors_opt.set_help(
                         _(
                             "Display the ancestor tree open on "
-                            "individual pages instead of closed under "
+                            "person pages instead of closed under "
                             "the band of its card."
                         )
                     )
@@ -1512,18 +1818,20 @@ class CrispWebOptions(NavWebOptions):
         States the descendant tree options of the site and follows their
         availability with the inclusion of the tree.
         """
-        inc_descendants = BooleanOption(_("Include descendant tree"), True)
+        inc_descendants = BooleanOption(
+            _("Descendant tree on person pages"), True
+        )
         inc_descendants.set_help(
             _(
                 "Include the collapsible descendant text tree on "
-                "individual pages."
+                "person pages."
             )
         )
         menu.add_option(category, "inc_descendants", inc_descendants)
 
         # Descendant depth option (0 to 99 generations, default 0 for All)
         desc_depth = NumberOption(
-            _("Descendant generations (0 for all)"),
+            _("Descendant tree generations (0 for all)"),
             0,
             0,
             99,
@@ -1531,8 +1839,8 @@ class CrispWebOptions(NavWebOptions):
         )
         desc_depth.set_help(
             _(
-                "Generations to display in the descendant tree. "
-                "Set to 0 to show all."
+                "Generations to display in the descendant tree on "
+                "person pages. Set to 0 to show all."
             )
         )
         menu.add_option(category, "desc_depth", desc_depth)
@@ -1542,7 +1850,7 @@ class CrispWebOptions(NavWebOptions):
         )
         open_descendants.set_help(
             _(
-                "Display the descendant tree open on individual pages "
+                "Display the descendant tree open on person pages "
                 "instead of closed under the band of its card."
             )
         )
@@ -1550,7 +1858,7 @@ class CrispWebOptions(NavWebOptions):
         desc_depth_opt = menu.get_option_by_name("desc_depth")
         open_descendants_opt = menu.get_option_by_name("open_descendants")
         descendant_required = _(
-            "Requires 'Include descendant tree' to be enabled."
+            "Requires 'Descendant tree on person pages' to be enabled."
         )
 
         def sync_descendant_options():
@@ -1561,7 +1869,7 @@ class CrispWebOptions(NavWebOptions):
                     desc_depth_opt.set_help(
                         _(
                             "Generations to display in the descendant "
-                            "tree. Set to 0 to show all."
+                            "tree on person pages. Set to 0 to show all."
                         )
                     )
                 else:
@@ -1572,7 +1880,7 @@ class CrispWebOptions(NavWebOptions):
                     open_descendants_opt.set_help(
                         _(
                             "Display the descendant tree open on "
-                            "individual pages instead of closed under "
+                            "person pages instead of closed under "
                             "the band of its card."
                         )
                     )
@@ -1822,6 +2130,42 @@ class CrispWebOptions(NavWebOptions):
             )
         )
         menu.add_option(category, "site_badge_border", site_badge_border)
+
+        footer_style = EnumeratedListOption(_("Footer line wording"), "shows")
+        footer_style.add_item("shows", _("Shows ..."))
+        footer_style.add_item("created", _("Created for ..."))
+        footer_style.add_item("custom", _("Custom text"))
+        footer_style.set_help(
+            _(
+                "States the wording of the optional footer line on every "
+                "page. The line is switched on with 'Add a footer line "
+                "stating the site's scope' on the Report Options tab."
+            )
+        )
+        menu.add_option(category, "footer_style", footer_style)
+
+        footer_text = StringOption(_("Custom footer text"), "")
+        menu.add_option(category, "footer_text", footer_text)
+        footer_text_required = _(
+            "Requires 'Footer line wording' to be 'Custom text'."
+        )
+
+        def sync_footer_text():
+            enabled = footer_style.get_value() == "custom"
+            footer_text.set_available(enabled)
+            if enabled:
+                footer_text.set_help(
+                    _(
+                        "Text of the footer line when the footer wording "
+                        "is Custom text. Shown as written, without a "
+                        "link. Leave empty to use the Shows ... wording."
+                    )
+                )
+            else:
+                footer_text.set_help(footer_text_required)
+
+        footer_style.connect("value-changed", sync_footer_text)
+        sync_footer_text()
 
     def _crisp_add_contact_options(self, menu, category, proxy):
         """

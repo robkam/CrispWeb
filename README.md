@@ -1,6 +1,6 @@
 # CrispWeb
 
-CrispWeb is a report for Gramps 6.0 and later. It turns a family tree into a static web site: a set of HTML pages you can read on your desktop, publish to a web server, or keep as an archive. Plain language throughout and an intuitive user interface.
+CrispWeb is a report for Gramps 6.0. It turns a family tree into a static web site: a set of HTML pages you can read on your desktop, publish to a web server, or keep as an archive. Plain language throughout and an intuitive user interface.
 
 ## Features
 

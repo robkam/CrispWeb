@@ -8,11 +8,11 @@ Nothing in this guide requires programming. Every setting named here appears in 
 
 Download the latest release archive, [CrispWeb.addon.tgz](https://github.com/robkam/CrispWeb/releases/latest/download/CrispWeb.addon.tgz), and follow the installation instructions in [addon/README.md](../addon/README.md) before you start.
 
-1. Choose the person the site is built around and how many generations of their ancestors and descendants the site should reach. The person is the Filter Person on the Report Options tab, and the generation counts are on the Crisp Options tab. Leave the filter on the entire database when you want every record in your tree.
+1. On the Report Options tab, choose the **Filter** that states how much of the tree the site covers, and choose the **Filter Person** when the filter is built around one person. On the Crisp Options tab, choose how many generations the ancestor and descendant trees on person pages should reach. On the Site Identity tab, state the site name. Leave the Filter on **Shows the entire database** when you want every record in your tree.
 2. Choose the destination folder on the Report Options tab. Gramps suggests a folder named after your tree and ending in `_crispweb`.
 3. Click OK and wait for the report to finish. Open the destination folder and double click `index.html` to read the site. No server is needed.
 
-The report keeps your settings between runs, so a second site is one click away once the first one reads the way you want.
+The report keeps your settings between runs, so a second site is one click away once the first one reads the way you want. The Filter Person follows the person active in the People view each time the dialog opens, so check that field before a run that builds the site around one person.
 
 ## Demonstration sites
 
@@ -37,10 +37,10 @@ The dialog groups its settings on tabs, and the tabs read in the order below. Fo
 
 - **Store website in .tar.gz archive.** Default: off. Writes the whole site as one compressed archive instead of a folder of files. Useful when the site is handed to someone as a single file, or when a web host prefers one upload.
 - **Destination.** Default: a folder named after your tree with the suffix `_crispweb`, inside the web folder stated in your Gramps preferences. States where the site is written. Point it at a folder of your own when you keep sites together, and keep a copy of an earlier site elsewhere when you rebuild one that is already published.
-- **Website title.** Default: My Family Tree. States the name in the page header, the browser tab, and the page titles. Use the name the family knows the site by, for example the surname you are documenting.
-- **Filter.** Default: Entire Database. Restricts the site to a filtered group of people, such as the ancestors of one person or the descendants of one couple. Useful for a site about one branch, or for a small site that can be checked page by page.
-- **Filter Person.** Available only when a filter other than the entire database is chosen. States the person at the centre of that filter.
-- **Show the relationship between the current person and the active person.** Default: off. Adds a line on each person page that states how that person is related to the active person in Gramps. Useful for a site built around one line of descent.
+- **Filter.** Default: Shows the entire database. States the scope of the site. The five built-in choices read **Shows the entire database**, **Shows descendants of X**, **Shows descendants of X and their spouses**, **Shows ancestors of X**, and **Shows people sharing an ancestor with X**, where X is the Filter Person, and your own custom person filters follow them. Useful for a site about one branch, or for a small site that can be checked page by page.
+- **Filter Person.** States the centre person of the report, who is the person that the built-in filters under **Filter** are built around. The field lists the filters once a person is chosen, names the person in the relationship card on each person page, and is the person that the footer line links to. It is enabled when a filter other than the entire database is chosen, or when either **Show each person's relationship to the Filter Person** or **Add a footer line stating the site's scope** is ticked. Click the person button to choose another person; the picker lists everyone in the tree, and typing a name in the search box narrows the list.
+- **Show each person's relationship to the Filter Person.** Default: off. Adds a **Relation to** card on each person page saying how that person is related to the Filter Person. Useful for a site built around one line of descent. The card is left off when the Filter Person is hidden by the living or privacy settings.
+- **Add a footer line stating the site's scope.** Default: off. Adds one line at the end of every page footer. The wording is chosen with **Footer line wording** on the Site Identity tab, which offers **Shows ...**, **Created for ...**, and **Custom text**. Under **Shows ...** the entire database filter reads **Shows the entire database**, a built-in person filter reads **Shows descendants of** and follows with the Filter Person's name as a link, and the other built-in filters read in the same way; under **Created for ...** the entire database filter leads with **Created for** and links the Filter Person, a built-in person filter links the filter name to the Filter Person's page, and a custom filter states its own name without a link; under **Custom text** the line states the words in **Custom footer text** as written, without a link, and falls back to the **Shows ...** wording when empty. The line is left off when a person filter's Filter Person is not part of the site.
 - **Living People.** Default: Included, and all data. States how much of a living person appears on the site. The choices are **Included, and all data**, **Full names, but data removed**, **Given names replaced, and data removed**, **Complete names replaced, and data removed**, and **Not included**. CrispWeb displays plain `Living`, or `Living <Surname>` when surnames are kept, translated in each site language (for example `Lebend` in German), ignoring Gramps's *Edit > Preferences > Text* placeholder, and keeps every living relative visible in descendant trees without collapsing branches. Change this before any site leaves your computer.
 - **Years from death to consider living.** Available when living people are handled in any way other than included in full. Default: 0. Treats a person who died within this many years as still living. A value of 5 to 10 covers people whose death is recent enough that their family would not expect the record in public.
 - **Include data marked private.** Default: off. Includes the records, and the parts of records, that you marked private in Gramps. Leave it off for a public site and switch it on only for a site that stays in the family.
@@ -55,11 +55,11 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Use first gallery image when no portrait is marked.** Default: off. Gives a record a portrait even when no image carries the portrait marker, by using the first public image in its gallery. Documents, missing files and private images are skipped. Convenient for a tree in which portraits were never marked, and best left off once the images that matter are marked, so that a census scan never leads a page.
 - **Show media gallery open.** Default: off. Opens the gallery card of every record page instead of leaving it closed under its band. Turn it on for a site where the photographs are the reason to visit.
 - **Base media path override.** Default: empty. States a folder used instead of Edit > Preferences > Family Tree > Base media path for this report run. Relative media paths resolve against this folder without changing database preferences, so a single run can read media from another folder while the Family Tree preference stays as it is. Leave it empty to use the Family Tree preference.
-- **Include ancestor tree.** Default: on. Adds the collapsible ancestor tree to every person page.
-- **Ancestor generations.** Default: 4, from 2 to 12. States how many generations of ancestors the tree states. Four generations fit a screen, and a deeper tree suits a well documented line and a reader who wants its whole shape at once.
+- **Ancestor tree on person pages.** Default: on. Adds the collapsible ancestor tree to every person page.
+- **Ancestor tree generations.** Default: 4, from 2 to 12. States how many generations of ancestors the tree states. Four generations fit a screen, and a deeper tree suits a well documented line and a reader who wants its whole shape at once.
 - **Show ancestor tree open.** Default: off. Opens the ancestor tree on every person page instead of leaving it closed. A site built for reading rather than searching reads well with both trees open.
-- **Include descendant tree.** Default: on. Adds the collapsible descendant tree to every person page.
-- **Descendant generations (0 for all).** Default: 0, which states every generation. Set a number when a couple has so many descendants that the tree becomes hard to follow.
+- **Descendant tree on person pages.** Default: on. Adds the collapsible descendant tree to every person page.
+- **Descendant tree generations (0 for all).** Default: 0, which states every generation. Set a number when a couple has so many descendants that the tree becomes hard to follow.
 - **Show descendant tree open.** Default: off. Opens the descendant tree on every person page.
 - **Group sources by tag.** Default: on. States the sources directory under the tags that your sources carry, with a companion directory by title. Turn it off when your sources carry no tags and the extra directory is noise.
 - **Show source references open.** Default: off. Opens the source references card on record pages instead of leaving it closed. Useful for a site whose readers check citations as they read.
@@ -78,11 +78,14 @@ This tab holds the settings that shape the site itself. They read from the ones 
 
 ### Site Identity
 
+- **Website title.** Default: My Family Tree. States the name in the page header, the browser tab, and the page titles. Use the name the family knows the site by, for example the surname you are documenting.
 - **Site banner image.** Default: empty. States a wide image that runs across the page header above the site title. Leave it empty for a plain header.
 - **Banner description (alt text).** Default: empty. States the words a screen reader announces for the banner, and the text that a browser shows when the image cannot load. Leave it empty when the banner is purely decorative.
 - **Site badge image.** Default: empty. States a small square image, such as a crest or a monogram, beside the site title. A transparent background works.
 - **Badge description (alt text).** Default: empty. States the words a screen reader announces for the badge. Leave it empty when the badge only repeats the site name.
 - **Show border around site badge.** Default: on. Draws the same hairline border that the rest of the site uses around the badge. Turn it off for a transparent badge that should float on the header.
+- **Footer line wording.** Default: Shows .... States the wording of the optional footer line, which is switched on with **Add a footer line stating the site's scope** on the Report Options tab. **Shows ...** restates the Filter choice, **Created for ...** leads with Created for, and **Custom text** uses the words in **Custom footer text**.
+- **Custom footer text.** Available when **Footer line wording** is **Custom text**. Default: empty. States the words of the footer line as written, without a link. Leave it empty to fall back to the **Shows ...** wording.
 
 ### Contact
 
@@ -116,7 +119,6 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Gramps ID.** Default: Do not include. States the Gramps identifier of each record beside its name and on its page. Useful for a reader who also works in the tree, and noise for a reader who does not.
 - **Tags.** Default: Do not include. Controls whether Gramps tags appear on record pages and enables the Tag Directory when **Include tag directory** is ticked on Crisp Options. Leave it set to Do not include if you do not want tags published.
 - **Sort all children in birth order.** Default: off, which keeps the order in which the children were entered. Turn it on so that the children of a family read from the eldest to the youngest.
-- **Sort places references either by date or by name.** Default: off, which sorts by date. Retained from the Gramps web report and without effect in CrispWeb, which states the references of a place by date.
 - **Include narrative notes just after name, gender.** Default: on. Places the notes of a person among the summary at the top of the page. Turn it off to state the notes further down the page, beside the other details.
 
 ### Page Generation
@@ -126,8 +128,8 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Introduction note.** Default: none. States a note on the introduction page, which can say more than the home page about the sources and the scope of the site.
 - **Introduction image.** Default: none. States an image on the introduction page.
 - The contact note and the contact image sit on the Contact tab, together with the contact details of the site.
-- **HTML user header.** Default: none. Retained from the Gramps web report. The CrispWeb header is fixed by the site standard, so this control changes nothing here; use the Site Identity tab for a banner or a badge.
-- **HTML user footer.** Default: none. Retained from the Gramps web report and without effect here. The copyright choice on the HTML Options tab states the footer of the site.
+
+The header of every page holds the site banner, the site badge, and the site name only, and the footer holds the generated line, the copyright notice, and the optional scope line that states the filter choice. No note enters either one. Use the Site Identity tab for a banner or a badge, and the HTML Options tab for the copyright notice.
 
 ### Extra Pages
 
@@ -153,7 +155,6 @@ This tab holds the settings that shape the site itself. They read from the ones 
 ### Advanced Options
 
 - **Character set encoding.** Default: Unicode UTF-8 (recommended). States the character encoding of the generated pages. Keep UTF-8: it states every script and every accented name.
-- **Include link to active person on every page.** Default: off. Retained from the Gramps web report and without effect in CrispWeb, whose tab row is fixed by the site standard.
 - **Include a column for partners on the index pages.** Default: off. Adds Partner lines beneath each person on Surname detail pages.
 - **Include a column for parents on the index pages.** Default: off. Adds Parents lines beneath each person on Surname detail pages.
 - **Include half and/or step-siblings on the individual pages.** Default: off. States half and step siblings with the brothers and sisters of a person. Turn it on for a family that grew through more than one marriage.
@@ -239,6 +240,10 @@ Under **Crisp Options**, switch on **Ask search engines not to index this site**
 
 Privacy is also a matter of what the tree carries. A person with no birth or death date counts as living, and a free-text note or a source detail that names a living person prints as written, so read a few pages of a fresh site before it is shared.
 
+### How do I share one side of the family?
+
+Tag the people you want on the site, including the partners of those people and any disconnected DNA matches that belong to that side. In the People view select the rows to tag, then use the Tag button or the menu to apply the tag in bulk. Create a custom person filter in Gramps with the rule **People with the <tag>**, where <tag> is the tag you applied. In the report dialog open **Filter** on the **Report Options** tab and pick that custom filter from the dropdown. The site then states that side of the family, and the Filter choice supplies its own footer line.
+
 ### How do I publish DNA results?
 
 Tag `DNA` only the people whose test results or exported match lists were shared with you. Each tagged person states one page in the DNA directory, and several kits or companies of one person combine on that one page. A relative who is only a match of a kit keeps an ordinary person page and states no DNA page of their own.
@@ -287,4 +292,4 @@ Before uploading, open the site from your own disk and click through the tab row
 
 ## Where to get help
 
-The Help button in the report dialog opens this guide. The repository also holds the design standard that the site follows, the changelog that describes what each release added, and the reference family tree that the demonstration sites are built from. An issue in the repository is the right place for a question about the report, and a page of the demonstration sites is a good starting point for a question about how something should look.
+The Help button in the report dialog opens the CrispWeb page on the Gramps wiki. The repository also holds this guide, the design standard that the site follows, the changelog that describes what each release added, and the reference family tree that the demonstration sites are built from. An issue in the repository is the right place for a question about the report, and a page of the demonstration sites is a good starting point for a question about how something should look.

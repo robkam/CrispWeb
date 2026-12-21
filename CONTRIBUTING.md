@@ -47,7 +47,7 @@ for f in CrispWeb.py CrispWeb.gpr.py crisp_base.py crisp_person.py \
 done
 ```
 
-New capabilities and structural replacements get a broad-stroke entry under `[Unreleased]` in `CHANGELOG.md`, written in the present tense. Routine documentation edits and small corrections do not need an entry.
+`CHANGELOG.md` is written when a version is released, from the commits since the previous tag: short, present tense lines for user-visible capabilities and structural changes. Per-task entries and routine documentation edits are not added.
 
 ## CI quality gates and testing
 
