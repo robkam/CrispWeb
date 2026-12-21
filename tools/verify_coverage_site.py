@@ -1085,6 +1085,7 @@ def check_plain_headings(site, verdict):
         "References",
         "Attributes",
         "Associations",
+        "Connected records",
     ):
         verdict.record(
             "D",
@@ -1098,7 +1099,7 @@ def check_plain_headings(site, verdict):
         "Sources held here",
         "Appears on",
         "Held at",
-        "Connected records",
+        "People and families",
         "Other details",
     ):
         verdict.record(
