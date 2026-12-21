@@ -1,19 +1,16 @@
 CRISPWEB ROADMAP & ACTIVE DEFECT BACKLOG
 
 [IDEAS UNDER CONSIDERATION]
-- Calendar anniversary family link: Option or default to link wedding anniversary entries on calendar pages to the family record (fam/...) when the Families directory is active, rather than linking each partner separately to their individual profile.
-- Anonymous DNA testers: a tested kit that states no person record, so a living tester can share DNA results under a label such as Kit A while their person page stays out of the site.
-- Media base path override in Crisp Options: Add an optional base media path override under Crisp Options so a report run can override Edit > Preferences > Family Tree > Base media path without changing database preferences.
-- Contact settings in Crisp Options: Move or expose contact page configuration under Crisp Options so contact details are managed in one place rather than split between Page Generation and Edit > Preferences > Researcher.
 - Document report version of CrispWeb: Consider adapting CrispWeb to a document report directly instead of printing from web pages.
 
 [FUTURE ENHANCEMENTS]
+- Narrative Web leftovers sweep: one pass over every tab and option carried over from the Gramps Narrative Web report, stating in plain language what each still does in the dialog, the user guide and the wiki, or hiding it from the dialog. One-time cleanup, not a standing audit.
 - Era timeline: An optional standalone chronological timeline view (in addition to existing trees, viewed via horizontal scrolling) showing which relatives were alive during an ancestor's lifetime, with optional links to Wikipedia year entries. Low priority; deferred until after release.
 - Full webreport base-class replacement: progressively replace remaining imports and superclasses from Gramps upstream gramps.plugins.webreport (NavWebReport, NavWebOptions, BasePage, and the 19 page/utility classes) with self-contained CrispWeb equivalents. Deferred until after v1.0 release because replacing all upstream report/option/map/calendar plumbing before launch risks breaking working features; once isolated, upstream NarrativeWeb changes will not affect CrispWeb.
 - Refactor large internal helper functions: split oversized gallery and map script builders in addon/crisp_base.py (such as disp_add_img_as_gallery and _crisp_ol_map_script) and other long helpers into smaller units after v1.0 release without altering generated output.
 
 [OUT OF SCOPE]
-Static relationship calculator: Computing arbitrary relationships between any two individuals in the browser requires shipping the full tree graph and interactive search controls, conflicting with static-site rules. Distant cousins finding the site online can use the Contact tab to ask the tree administrator directly.
+- Static relationship calculator: Computing arbitrary relationships between any two individuals in the browser requires shipping the full tree graph and interactive search controls, conflicting with static-site rules. Distant cousins finding the site online can use the Contact tab to ask the tree administrator directly.
 
 [ONGOING AUDITS]
 - Documentation sync and readability: keep README.md, addon/README.md, and docs/user_guide.md matched to current Crisp Web Site options and behaviour, and keep all documentation plain and easy to read.

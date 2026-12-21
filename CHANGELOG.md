@@ -1,6 +1,6 @@
 # CrispWeb Changelog
 
-All notable changes to CrispWeb after version 1.0.0 are documented in this file.
+Notable changes are recorded here when a version is released.
 
 ## [1.0.0]
 

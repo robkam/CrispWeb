@@ -1,6 +1,6 @@
 # Crisp Web Site
 
-CrispWeb is a report for Gramps 6.0 and later that turns a family tree into a static website you can read locally, publish to a web host, or keep as an archive. Plain language throughout and an intuitive user interface.
+CrispWeb is a report for Gramps 6.0 that turns a family tree into a static website you can read locally, publish to a web host, or keep as an archive. Plain language throughout and an intuitive user interface.
 
 ## Live demos
 
@@ -40,7 +40,7 @@ Depending on your data and report options, CrispWeb generates up to sixteen dire
 1. Close Gramps.
 2. Download [CrispWeb.addon.tgz](https://github.com/robkam/CrispWeb/releases/latest/download/CrispWeb.addon.tgz) and extract the archive into the Gramps user plug-in directory. The archive holds a top-level `CrispWeb` folder with the nine payload files and the compiled translation catalogues, so extracting into the directory below produces the `CrispWeb` folder there. The plug-in directory is:
    - Windows: `%APPDATA%\gramps\gramps60\plugins\`
-   - Linux: `~/.gramps/gramps60/plugins/`
+   - Linux: `~/.local/share/gramps/gramps60/plugins/`
    - macOS: `~/Library/Application Support/gramps/gramps60/plugins/`
 3. Start Gramps, open the family tree that you want to publish, and choose **Reports > Web Pages > Crisp Web Site**.
 4. Set the destination folder, then choose the pages and the details that you want under **Crisp Options**.
@@ -50,6 +50,12 @@ To publish the site, upload the whole destination folder to your web host. The s
 
 ## Report options
 
+### Report Options
+
+- **Filter** (default: **Shows the entire database**): States the scope of the site. The five built-in choices read **Shows the entire database**, **Shows descendants of X**, **Shows descendants of X and their spouses**, **Shows ancestors of X**, and **Shows people sharing an ancestor with X**, where X is the Filter Person, and custom person filters follow them.
+- **Filter Person**: The centre person that the built-in filters are built around. The picker lists everyone in the tree, and a search box narrows the list.
+- **Add a footer line stating the site's scope** (default: off): Adds one line at the end of every page footer. **Footer line wording** on the **Site Identity** tab selects **Shows ...** (restates the Filter choice, built-in person filters link the Filter Person's name, custom filters state their own name), **Created for ...** (the entire database filter links the Filter Person, built-in person filters link the filter name to the Filter Person's page, custom filters state their own name without a link), or **Custom text** (the words in **Custom footer text**, falling back to **Shows ...** when empty). The line is left off when a person filter's Filter Person is not part of the site.
+
 ### Crisp Options
 
 - **Color theme** (default: **Slate**): Selects one of the 22 Tailwind colour palettes for light, dark, and print views (displayed as **Colour theme** in British English).
@@ -58,8 +64,8 @@ To publish the site, upload the whole destination folder to your web host. The s
 - **Use first gallery image when no portrait is marked** (default: off): Falls back to the first public image in a record's gallery when no portrait marker is present.
 - **Show media gallery open** (default: off): Opens the media gallery card by default on record pages instead of leaving it collapsed.
 - **Base media path override** (default: empty): An optional folder used instead of **Edit > Preferences > Family Tree > Base media path** for a single report run. Relative media paths resolve against this folder without changing database preferences; leave it empty to use the Family Tree preference.
-- **Include ancestor tree** (default: on), **Ancestor generations** (default: **4**, range **2** to **12**), and **Show ancestor tree open** (default: off): Controls the collapsible text pedigree tree on person pages.
-- **Include descendant tree** (default: on), **Descendant generations (0 for all)** (default: **0**, range **0** to **99**), and **Show descendant tree open** (default: off): Controls the collapsible text descendant tree on person pages.
+- **Ancestor tree on person pages** (default: on), **Ancestor tree generations** (default: **4**, range **2** to **12**), and **Show ancestor tree open** (default: off): Controls the collapsible text ancestor tree on person pages.
+- **Descendant tree on person pages** (default: on), **Descendant tree generations (0 for all)** (default: **0**, range **0** to **99**), and **Show descendant tree open** (default: off): Controls the collapsible text descendant tree on person pages.
 - **Group sources by tag** (default: on): Groups the Sources directory by Gramps tag with a companion **By title** directory.
 - **Show source references open** (default: off): Opens the bibliography card on record pages instead of leaving it collapsed.
 - **Include tag directory** (default: on): Generates the Tags directory and links record tags to it when **Tags** is enabled on the **Display** tab; untick to show tags as plain text.
@@ -72,8 +78,11 @@ To publish the site, upload the whole destination folder to your web host. The s
 
 ### Site Identity
 
+- **Website title** (default: **My Family Tree**): The name stated in the page header, the browser tab, and the page titles.
 - **Site banner image** and **Banner description (alt text)**: Optional wide header banner and its accessible description.
 - **Site badge image**, **Badge description (alt text)**, and **Show border around site badge** (default: on): Optional square header crest or logo, its accessible description, and its 1px hairline border.
+- **Footer line wording** (default: **Shows ...**): States the wording of the optional footer line: **Shows ...** restates the Filter choice, **Created for ...** leads with Created for, and **Custom text** states the words in **Custom footer text**.
+- **Custom footer text** (available when **Footer line wording** is **Custom text**; default: empty): The footer line as written, without a link; empty falls back to **Shows ...**.
 
 ### Contact
 
@@ -110,6 +119,10 @@ A person with no birth or death date counts as living, so the setting in step 4 
 To keep one DNA tested person's results off the site while their page stays, tag that person `No DNA publication`. Their page then states no DNA, and the tag appears neither beside the name nor in the Tags directory.
 
 A living person who shared a kit states no kit on a restricted site unless the record carries a `DNA Pseudonym` attribute, so add that attribute only with permission and read **DNA** below before a public site is generated.
+
+## Sharing one side of the family
+
+Tag the people you want on the site, including the partners of those people and any disconnected DNA matches that belong to that side. In the People view select the rows to tag, then use the Tag button or the menu to apply the tag in bulk. Create a custom person filter in Gramps with the rule **People with the <tag>**, where <tag> is the tag you applied. In the report dialog open **Filter** on the **Report Options** tab and pick that custom filter from the dropdown. The site then states that side of the family, and the Filter choice supplies its own footer line.
 
 ## Entering data cleanly in Gramps
 

@@ -185,6 +185,8 @@ The banner and the badge are the owner's choices, like the site name. A pairing 
 
 On a multi-language site a compact language selector sits at the right end of the site title row, so the reader switches the language of the current page without leaving the page. The selector sits unboxed at rest at 0.75em in the muted ink, with the canvas fill of the site behind it, so it recedes behind the site title and the navigation tabs; its frame and its primary ink appear on hover or on focus, so the control adds no second box to the header at rest. The selector wraps beneath the title at the 20px left edge on a narrow viewport, and the tab row stays reserved for the sections of the site.
 
+Beyond those three elements the header holds nothing: the banner, the badge, and the site name are the whole of it. The footer holds the generated line, the copyright notice, and the optional scope line that states the filter choice, and no author text or rich-text note enters either the header or the footer.
+
 ## 10. The record portrait
 
 A portrait belongs to the record, not to the site. It appears beneath the page title inside the top summary card on a person, family, place, event, or source page. On a family page it sits inside the union card, at the top right.

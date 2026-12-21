@@ -56,7 +56,7 @@ You are acting as the builder/architect agent for the CrispWeb add-on. The human
 ## 3. Session Lifecycle & Task Completion Protocol
 - Sole Completion Authority: The maintainer alone decides when a task is completed. The agent is strictly forbidden from stating that a task is complete, finished, or closed.
 - Handover Format: When work is ready, state a concise summary of modified files, verification results, and file sync status, then hand control back to the maintainer.
-- Changelog Maintenance: For every task adding a capability or replacing a structure, append a broad-stroke entry under [Unreleased] in CHANGELOG.md.
+- Changelog Maintenance: CHANGELOG.md is written at release time from the commits since the previous tag. Per-task changelog edits are not made. A line states a user-visible capability or structural change in one sentence; label, tooltip, row-order, and documentation edits get no line.
 - Verification Gate: Act deploys a test copy before generation. Source and output audit scripts verify technical rules, but the maintainer manually reviews the generated site for visual acceptance. Never mark items completed in docs/roadmap.md until the maintainer confirms completion.
 
 ## 4. Changelog Standard
