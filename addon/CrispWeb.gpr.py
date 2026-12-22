@@ -41,5 +41,5 @@ register(
     optionclass="CrispWebOptions",
     report_modes=[REPORT_MODE_GUI, REPORT_MODE_CLI],
     require_active=False,
-    help_url="https://gramps-project.org/wiki/index.php/Addon:Crisp_Web",
+    help_url="Addon:Crisp_Web_Site",
 )

@@ -1121,7 +1121,7 @@ class CrispWebOptions(NavWebOptions):
     referent, graph depth, and calendar controls from the dialog.
     """
 
-    help_url = "https://gramps-project.org/wiki/index.php/Addon:Crisp_Web"
+    help_url = "https://gramps-project.org/wiki/index.php/Addon:Crisp_Web_Site"
 
     def __init__(self, name, dbase):
         self._crisp_db = dbase
