@@ -26,14 +26,14 @@ register(
     id="CrispWeb",
     name=_("Crisp Web Site"),
     description=_(
-        "Static web site generator providing compact UTF-8 text pedigree "
-        "and descendant trees, aligned surname, individual, family, place, "
-        "source, event, address book, and statistics directories, and a "
-        "keyboard-driven document viewer."
+        "Generates a clean, responsive static web site with dark mode, "
+        "print-ready pages, interactive maps with historical layers, "
+        "compact UTF-8 pedigree and descendant trees, inline citations, "
+        "DNA match lists, a media viewer, and privacy controls."
     ),
     version=MODULE_VERSION,
     gramps_target_version="6.0",
-    status=BETA,
+    status=STABLE,
     fname="CrispWeb.py",
     authors=["Rob Kam"],
     category=CATEGORY_WEB,
