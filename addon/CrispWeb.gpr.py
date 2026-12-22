@@ -36,6 +36,7 @@ register(
     status=STABLE,
     fname="CrispWeb.py",
     authors=["Rob Kam"],
+    authors_email=["4047844+robkam@users.noreply.github.com"],
     category=CATEGORY_WEB,
     reportclass="CrispWebReport",
     optionclass="CrispWebOptions",
