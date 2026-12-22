@@ -24,17 +24,17 @@ msgid "Crisp Web Site"
 msgstr "Crisp-Web-Website"
 
 #: addon/CrispWeb.gpr.py:29
-#, fuzzy
 msgid ""
 "Generates a clean, responsive static web site with dark mode, print-ready "
 "pages, interactive maps with historical layers, compact UTF-8 pedigree and "
 "descendant trees, inline citations, DNA match lists, a media viewer, and "
 "privacy controls."
 msgstr ""
-"Statischer Website-Generator mit kompakten Ahnen- und Nachkommentafeln als "
-"UTF-8-Text, ausgerichteten Verzeichnissen für Nachnamen, Personen, Familien, "
-"Orte, Quellen, Ereignisse, Adressbuch und Statistik sowie einem "
-"tastaturgesteuerten Dokumentbetrachter."
+"Erstellt eine klare, responsive statische Website mit Dunkelmodus, "
+"druckfertigen Seiten, interaktiven Karten mit historischen Ebenen, "
+"kompakten UTF-8-Ahnen- und Nachkommenbäumen, eingebetteten "
+"Quellenangaben, DNA-Trefferlisten, einem Medienbetrachter und "
+"Datenschutzeinstellungen."
 
 #: addon/CrispWeb.py:360
 msgid "Slate"
