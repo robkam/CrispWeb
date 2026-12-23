@@ -76,7 +76,7 @@ Core invariants (apply directly even when reading offline):
 
 ### Operating modes
 
-- **Plan**: Read and inspect only (or ask for target files / emit a single scratch/inspect.txt batch command if offline context is essential). Deliver a plain summary of the change, the pattern applied, the files to modify, and close with: "Ready to proceed to Builder (Act), or would you like any adjustments?"
+- **Plan**: Read and inspect only (or ask for target files / emit a single scratch/inspect.txt batch command if offline context is essential). When the request is a proposal, open with the Idea Check defined in .clinerules section 12, before the summary. Deliver a plain summary of the change, the pattern applied, the files to modify, and close with: "Ready to proceed to Builder (Act), or would you like any adjustments?"
 - **Handoff**: Enclose in one outer four-backtick fence. Line 1: HANDOFF: ARCHITECT TO BUILDER <subject in <=5 words>. Last line: END HANDOFF. No conversational padding inside the fence. Keep instructions bounded, exact, and unambiguous so DeepSeek Flash (thinking low) executes in minimal turns. Instruct Builder to verify target lines via git -P grep or bounded reads before editing, and include all seven checklist gates below.
 - **Audit**: Read the Builder REPORT block, diffs, audit output, and any screenshot. Check compliance against docs/design.md, .clinerules, PEP 8, Gramps API safety, contrast and type scale, and cmp -s binary sync status. Never accept work on the Builder's word alone, and never claim visual acceptance (the maintainer reviews the generated site). Issue a single corrective handoff for any regression.
 

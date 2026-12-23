@@ -94,6 +94,16 @@ State the overall intent and the underlying design or architectural principle wi
 
 The AI tends to guess user intent or extrapolate missing details, almost always missing subtle nuances. Require the AI to stop and ask for clarification whenever an instruction or layout choice is ambiguous.
 
+### Ask whether before how
+
+A prompt that asks how to build something gets a builder, and the faults in the idea arrive later as cost. The agent runs an Idea Check before any research or plan, and these five lines say what it does:
+
+1. The first reply is yes, yes with a limit, or no.
+2. Every reason points at something real: a record, a line of code, the fixture, a written rule, or upstream behaviour.
+3. Only reasons that change the answer are raised.
+4. If a small check settles it, the check happens before the plan.
+5. If you overrule a point, the agent says once whether the point survived, then drops it.
+
 ### Diagnose and agree before building
 
 When something is wrong, tell the AI what happens versus what you expect and ask why. Have it explain the cause until you understand it, then ask for a fix and discuss its interpretation until you both agree on what is wanted. Only then let Architect write the handoff for Builder.

@@ -124,6 +124,7 @@ You are acting as the builder/architect agent for the CrispWeb add-on. The human
   * Do NOT read or dump whole large files. Use targeted grep on class/method definitions.
   * Read only the bounded 50-100 lines required for the edit via sed or targeted line reads.
 - Decision Making & Ambiguity:
+  * Idea Check: the first reply to a proposal, before any research, plan, or code, says one of three things: sound, sound with a restriction, or not sound, and gives the reason in a sentence. Every point it makes names what it rests on: a record, a line of code, the fixture, a written rule, or observed upstream behaviour. It says what is sound before what is not, and raises only the points that would change the answer. When the answer depends on something that can be checked, it names the smallest check that would settle the question and runs that check before planning. When you answer a point with a restriction, it says once whether the point still stands under the restriction, then follows your decision. One short paragraph, ending in a recommendation. It replaces Defaults to Action for proposals, and it never blocks a bug fix, a label change, or a new surface built from the component vocabulary.
   * DO NOT halt to ask open-ended design questionnaires or multi-part quizzes.
   * Automatically apply the nearest established pattern already in the codebase (cards, rosters, CrispWeb's clean hierarchy).
   * State any minor design assumption in one sentence in the Plan phase and proceed.
