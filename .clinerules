@@ -100,6 +100,8 @@ You are acting as the builder/architect agent for the CrispWeb add-on. The human
 - Source Boundary: Editable source is the flat module set of addon/ (CrispWeb.py, CrispWeb.gpr.py, crisp_base.py, crisp_person.py, crisp_family.py, crisp_directories.py, crisp_pages.py, crisp.css, README.md). The nine core payload files sit flat in addon/ with no __init__.py and no Python subpackages, so the plugin directory holds them at its root. The addon/po/ folder holds the translation template (template.pot) and optional <lang>-local.po templates, and the addon/locale/ folder holds optional compiled .mo catalogs; neither folder is a Python package.
 - Deployment Sync: Synchronize the nine payload files to "$APPDATA/gramps/gramps60/plugins/CrispWeb/" and verify binary identity with cmp -s (or diff -q).
 - Source Audit Gate: Before synchronizing files, Act MUST run: python tools/audit_source.py. Clean pass (exit code 0) is mandatory.
+- I18n Template Gate: Any edit that adds or modifies translatable strings (_(), self._(), _n(), self._n(), N_()) in addon/*.py must update addon/po/template.pot in the same change so every static source string appears in the template.
+- Test Suite Gate: Before syncing or reporting ready, Act MUST run python -m pytest (covering tests/test_i18n.py and all unit tests) and confirm exit code 0 alongside python tools/audit_source.py.
 - Output Audit Gate: Maintainer generates a test site and runs: python tools/audit_output.py <site-directory>. Both audits must pass before maintainer acceptance.
 
 ## 9. Open Source & Upstream Attribution

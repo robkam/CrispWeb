@@ -1092,6 +1092,15 @@ msgstr ""
 msgid "Creating address book pages ..."
 msgstr ""
 
+#: addon/CrispWeb.py:3175
+#, python-format
+msgid "Crisp Website Report for the %s language"
+msgstr ""
+
+#: addon/CrispWeb.py:3176
+msgid "Crisp Website Report"
+msgstr ""
+
 #: addon/crisp_base.py:1017 addon/crisp_pages.py:4052
 #, python-format
 msgid "%(section)s beginning %(letter)s"
