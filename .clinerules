@@ -76,6 +76,7 @@ You are acting as the builder/architect agent for the CrispWeb add-on. The human
 - Namespace & Shadowing: Never assign to or unpack into '_' in loops or comprehensions ('_' is reserved for gettext).
 - API Integrity: Never guess Gramps API method names. Parent families: person.get_parent_family_handle_list(). Object privacy: getattr(obj, "private", False). Place formatting: gramps.gen.display.place.displayer.display(db, place).
 - Localization & Enums: Never parse localized string names. Evaluate event and relationship types strictly against integer enumeration constants in EventType and FamilyRelType.
+- Report Tab Labels: Never put an ampersand (&) in report option category names or their translations. Gramps's ReportDialog.setup_other_frames() wraps category names in "<b>%s</b>" Pango markup without escaping &, which displays raw markup tags.
 
 ## 7. CrispWeb Architectural Invariants
 - Registration Category: Strictly CATEGORY_WEB in CrispWeb.gpr.py.
@@ -103,6 +104,7 @@ You are acting as the builder/architect agent for the CrispWeb add-on. The human
 - I18n Template Gate: Any edit that adds or modifies translatable strings (_(), self._(), _n(), self._n(), N_()) in addon/*.py must update addon/po/template.pot in the same change so every static source string appears in the template.
 - Test Suite Gate: Before syncing or reporting ready, Act MUST run python -m pytest (covering tests/test_i18n.py and all unit tests) and confirm exit code 0 alongside python tools/audit_source.py.
 - Output Audit Gate: Maintainer generates a test site and runs: python tools/audit_output.py <site-directory>. Both audits must pass before maintainer acceptance.
+- Addons-Source Sync: When syncing addon/ files into ../addons-source/CrispWeb/, write LF line endings, rewrite "#: " comment paths from addon/ to CrispWeb/ in CrispWeb/po/template.pot, and inspect git -C ../addons-source -P diff --stat before committing. Remove merged feature branches so only main stays locally and main plus gh-pages stay on origin.
 
 ## 9. Open Source & Upstream Attribution
 - License: GNU General Public License v2 or later (GPL-2.0-or-later).
