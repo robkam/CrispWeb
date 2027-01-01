@@ -8,7 +8,7 @@ Nothing in this guide requires programming. Every setting named here appears in 
 
 Download the latest release archive, [CrispWeb.addon.tgz](https://github.com/robkam/CrispWeb/releases/latest/download/CrispWeb.addon.tgz), and follow the installation instructions in [addon/README.md](../addon/README.md) before you start.
 
-1. On the Report Options tab, choose the **Filter** that states how much of the tree the site covers, and choose the **Filter Person** when the filter is built around one person. On the Crisp Options tab, choose how many generations the ancestor and descendant trees on person pages should reach. On the Site Identity tab, state the site name. Leave the Filter on **Shows the entire database** when you want every record in your tree.
+1. On the Report Options tab, choose the **Filter** that states how much of the tree the site covers, and choose the **Filter Person** when the filter is built around one person. On the Crisp Trees and Records tab, choose how many generations the ancestor and descendant trees on person pages should reach. On the Site Identity tab, state the site name. Leave the Filter on **Shows the entire database** when you want every record in your tree.
 2. Choose the destination folder on the Report Options tab. Gramps suggests a folder named after your tree and ending in `_crispweb`.
 3. Click OK and wait for the report to finish. Open the destination folder and double click `index.html` to read the site. No server is needed.
 
@@ -45,9 +45,9 @@ The dialog groups its settings on tabs, and the tabs read in the order below. Fo
 - **Years from death to consider living.** Available when living people are handled in any way other than included in full. Default: 0. Treats a person who died within this many years as still living. A value of 5 to 10 covers people whose death is recent enough that their family would not expect the record in public.
 - **Include data marked private.** Default: off. Includes the records, and the parts of records, that you marked private in Gramps. Leave it off for a public site and switch it on only for a site that stays in the family.
 
-### Crisp Options
+### Crisp Appearance
 
-This tab holds the settings that shape the site itself. They read from the ones changed most often to the ones changed least often.
+This tab holds the presentation settings that shape how the site looks and how every page behaves.
 
 - **Color theme.** (Displayed as Colour theme in British English.) Default: Slate. States the colour family of the whole site, from Slate through the blues, greens, purples and reds to Rose, twenty-two in all. Every theme restates the light pages, the dark pages that a reader's system setting asks for, and the printed page, so the contrast stays the same whatever theme you choose.
 - **Portrait size.** Default: Standard (240px). States the largest width of the portrait or lead image at the top of a record page on a wide screen. Medium (300px) and Large (360px) suit a site whose photographs are the main attraction. An image smaller than the chosen width is never stretched, and phones and printed pages always keep a compact size.
@@ -55,6 +55,13 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Use first gallery image when no portrait is marked.** Default: off. Gives a record a portrait even when no image carries the portrait marker, by using the first public image in its gallery. Documents, missing files and private images are skipped. Convenient for a tree in which portraits were never marked, and best left off once the images that matter are marked, so that a census scan never leads a page.
 - **Show media gallery open.** Default: off. Opens the gallery card of every record page instead of leaving it closed under its band. Turn it on for a site where the photographs are the reason to visit.
 - **Base media path override.** Default: empty. States a folder used instead of Edit > Preferences > Family Tree > Base media path for this report run. Relative media paths resolve against this folder without changing database preferences, so a single run can read media from another folder while the Family Tree preference stays as it is. Leave it empty to use the Family Tree preference.
+- **Ask search engines not to index this site.** Default: off. Asks search engines to keep the site out of their results. Turn it on for any site that carries records of living people, even when those records are reduced.
+- **Open external links in new tab.** Default: off. States the http:// and https:// links of the site, which cover a web link of a record, a historical map link of a place, and a link inside a note or the footer, so that they open in a new browser tab and the reader keeps the page that they were reading. A mail address and a local address always keep the current tab.
+
+### Crisp Trees and Records
+
+This tab holds the settings of the text trees and the sources directory on record pages.
+
 - **Ancestor tree on person pages.** Default: on. Adds the collapsible ancestor tree to every person page.
 - **Ancestor tree generations.** Default: 4, from 2 to 12. States how many generations of ancestors the tree states. Four generations fit a screen, and a deeper tree suits a well documented line and a reader who wants its whole shape at once.
 - **Show ancestor tree open.** Default: off. Opens the ancestor tree on every person page instead of leaving it closed. A site built for reading rather than searching reads well with both trees open.
@@ -63,6 +70,11 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Show descendant tree open.** Default: off. Opens the descendant tree on every person page.
 - **Group sources by tag.** Default: on. States the sources directory under the tags that your sources carry, with a companion directory by title. Turn it off when your sources carry no tags and the extra directory is noise.
 - **Show source references open.** Default: off. Opens the source references card on record pages instead of leaving it closed. Useful for a site whose readers check citations as they read.
+
+### Crisp DNA and Tags
+
+This tab holds the settings of tags, event labels, and DNA matches.
+
 - **Include tag directory.** Default: on. Generates the tag directory and links the tags of a record to it when **Tags** is enabled on the Display tab. Turn it off when you want tag names shown as plain text without a directory.
 - **Hide tags.** Default: empty. States tag names, separated by commas, that the site never shows, on record pages or in the tag directory. Use it for working labels such as To Do or Needs Verification.
 - **Remap event types.** Default: empty. Renames event types on the site, one replacement per pair, written as old=new and separated by commas, for example LVG=Living or CENS=Census. Useful when your tree records an event under a type that means nothing to a reader.
@@ -73,8 +85,6 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Minimum DNA longest segment (cM).** Default: 15, from 0 to 500. States the smallest longest shared segment that counts as evidence of shared ancestry rather than coincidence. A match with no recorded segment length stays in the list unless the total threshold excludes it.
 - **Show every DNA comparison.** Default: off. States one row for every testing service that matches a person, instead of one row per person. Turn it on when it matters which company produced which match.
 - **Hide DNA match tags.** Default: off. Leaves the tags of a DNA match off its row. Turn it on when the tags of a match say nothing a reader needs.
-- **Ask search engines not to index this site.** Default: off. Asks search engines to keep the site out of their results. Turn it on for any site that carries records of living people, even when those records are reduced.
-- **Open external links in new tab.** Default: off. States the http:// and https:// links of the site, which cover a web link of a record, a historical map link of a place, and a link inside a note or the footer, so that they open in a new browser tab and the reader keeps the page that they were reading. A mail address and a local address always keep the current tab.
 
 ### Site Identity
 
@@ -117,7 +127,7 @@ This tab holds the settings that shape the site itself. They read from the ones 
 - **Translation.** Default: your Gramps language. States the main language of the site.
 - **Date format.** Default: the format stated in your preferences. States how dates read, for example a full month name or numbers only.
 - **Gramps ID.** Default: Do not include. States the Gramps identifier of each record beside its name and on its page. Useful for a reader who also works in the tree, and noise for a reader who does not.
-- **Tags.** Default: Do not include. Controls whether Gramps tags appear on record pages and enables the Tag Directory when **Include tag directory** is ticked on Crisp Options. Leave it set to Do not include if you do not want tags published.
+- **Tags.** Default: Do not include. Controls whether Gramps tags appear on record pages and enables the Tag Directory when **Include tag directory** is ticked on Crisp DNA and Tags. Leave it set to Do not include if you do not want tags published.
 - **Sort all children in birth order.** Default: off, which keeps the order in which the children were entered. Turn it on so that the children of a family read from the eldest to the youngest.
 - **Include narrative notes just after name, gender.** Default: on. Places the notes of a person among the summary at the top of the page. Turn it off to state the notes further down the page, beside the other details.
 
@@ -236,7 +246,7 @@ These controls state the further languages of the site, and they read only while
 
 Under **Report Options**, set **Living People** to the treatment you want: **Included, and all data**, which keeps living people and all their details for a private family site; **Full names, but data removed**, which keeps the full name and hides dates, places, media, and notes; **Given names replaced, and data removed**, which shows `Living <Surname>` and hides all details; **Complete names replaced, and data removed**, which shows plain `Living` and hides all details and is recommended for most public sites that keep family connections intact; and **Not included**, which removes living people completely. CrispWeb displays that `Living` or `Living <Surname>` placeholder, translated in each site language such as `Lebend` in German, in place of Gramps's *Edit > Preferences > Text* placeholder, and keeps every living relative visible in descendant trees without collapsing branches. Then set **Years from death to consider living**, so that a recent death is treated with the same care as a living person, and leave **Include data marked private** off, so that the records you marked private in Gramps never reach the site.
 
-Under **Crisp Options**, switch on **Ask search engines not to index this site**, and use **Hide tags** and **Hide event types** to keep working labels and housekeeping events off the site. A public site that carries no living people can keep search indexing. On individual records, mark confidential items Private in Gramps, tag a living or deceased tester `No DNA publication` to omit their DNA results while keeping their page, or, with permission, use `DNA Pseudonym` to publish a living sharer's kit as an unlinked label.
+Under **Crisp Appearance**, switch on **Ask search engines not to index this site**, and on **Crisp DNA and Tags** use **Hide tags** and **Hide event types** to keep working labels and housekeeping events off the site. A public site that carries no living people can keep search indexing. On individual records, mark confidential items Private in Gramps, tag a living or deceased tester `No DNA publication` to omit their DNA results while keeping their page, or, with permission, use `DNA Pseudonym` to publish a living sharer's kit as an unlinked label.
 
 Privacy is also a matter of what the tree carries. A person with no birth or death date counts as living, and a free-text note or a source detail that names a living person prints as written, so read a few pages of a fresh site before it is shared.
 
@@ -274,7 +284,7 @@ When a person affirmed a name different from the name on their birth record, mar
 
 Gramps states the file path of each photograph, and the report copies every file it can find into the site under `images`, so the site carries its own pictures and never reaches out to another web site. A photograph that is missing on disk is stated as a placeholder rather than breaking the page, and the report lists the missing files when it finishes.
 
-Gramps prefers a relative media path. State the folder that holds your photographs under Edit > Preferences > Family Tree, in the **Base media path** field, and keep the media paths of your records relative to that folder. A relative path survives a move to another folder, another computer, or a backup restored somewhere else, and the report resolves every photograph through that setting, so the pictures reach the site wherever the tree now lives. An absolute path works until the tree and its files part company. The **Base media path override** under Crisp Options lets a single report run use a different media folder without changing Family Tree preferences.
+Gramps prefers a relative media path. State the folder that holds your photographs under Edit > Preferences > Family Tree, in the **Base media path** field, and keep the media paths of your records relative to that folder. A relative path survives a move to another folder, another computer, or a backup restored somewhere else, and the report resolves every photograph through that setting, so the pictures reach the site wherever the tree now lives. An absolute path works until the tree and its files part company. The **Base media path override** under Crisp Appearance lets a single report run use a different media folder without changing Family Tree preferences.
 
 To choose the picture that leads a record page, add the Portrait attribute in the Gallery tab of that record, either on the image or on the record with the media identifier, and the report states that image at the right of the page. Without a marker a record states no portrait, unless Use first gallery image when no portrait is marked is switched on. Portrait size states how large that lead image may become on a wide screen. On a media page, Max width of initial image states the picture at the top, and Create and only use thumbnail-sized images keeps a large gallery within a modest web space.
 

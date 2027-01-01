@@ -134,15 +134,23 @@ msgstr ""
 msgid "Place Map Options"
 msgstr ""
 
-#: addon/CrispWeb.py:1267 addon/CrispWeb.py:2895
-msgid "Crisp Options"
+#: addon/CrispWeb.py:1512 addon/CrispWeb.py:3142
+msgid "Crisp Appearance"
 msgstr ""
 
-#: addon/CrispWeb.py:1268 addon/CrispWeb.py:1269 addon/CrispWeb.py:2896
+#: addon/CrispWeb.py:1514 addon/CrispWeb.py:3143
+msgid "Crisp Trees and Records"
+msgstr ""
+
+#: addon/CrispWeb.py:1516 addon/CrispWeb.py:3144
+msgid "Crisp DNA and Tags"
+msgstr ""
+
+#: addon/CrispWeb.py:1517 addon/CrispWeb.py:3145
 msgid "Site Identity"
 msgstr ""
 
-#: addon/CrispWeb.py:1270 addon/CrispWeb.py:2897 addon/crisp_base.py:6891
+#: addon/CrispWeb.py:1518 addon/CrispWeb.py:3146 addon/crisp_base.py:6891
 #: addon/crisp_pages.py:3368 addon/crisp_pages.py:3370
 #: addon/crisp_pages.py:3381
 msgid "Contact"
@@ -222,12 +230,12 @@ msgid ""
 "tree, and typing a name in the search box narrows the list."
 msgstr ""
 
-#: addon/CrispWeb.py:1518
+#: addon/CrispWeb.py:1767
 msgid ""
 "Select the filter that restricts the people who appear on the site. Every "
 "built-in choice is built around the Filter Person. The tree depth on the "
-"Crisp Options tab shapes only the text tree on person pages, not the people "
-"included by the filter."
+"Crisp Trees and Records tab shapes only the text tree on person pages, not the "
+"people included by the filter."
 msgstr ""
 
 #: addon/CrispWeb.py:1526 addon/crisp_base.py:3334
