@@ -1517,17 +1517,17 @@ class CrispWebOptions(NavWebOptions):
         # The NarrativeWeb-only controls state no setting of this report.
         # The site states its own stylesheet, its own navigation row, and
         # its own citation referents, the trees take their depth from the
-        # Crisp Trees and Records tab, and the tabs state the disclosure of
+        # Trees and Records tab, and the tabs state the disclosure of
         # every section, so those controls leave the dialog.
         _crisp_prune_menu_options(menu, _CRISP_PRUNED_OPTIONS)
 
         self._crisp_register_option_widgets()
         heatmaps_opt = self._crisp_configure_inherited_options(menu)
-        self._crisp_add_appearance_options(menu, _("Crisp Appearance"))
+        self._crisp_add_appearance_options(menu, _("Appearance"))
         self._crisp_add_tree_record_options(
-            menu, _("Crisp Trees and Records")
+            menu, _("Trees and Records")
         )
-        self._crisp_add_dna_tag_options(menu, _("Crisp DNA and Tags"))
+        self._crisp_add_dna_tag_options(menu, _("DNA and Tags"))
         self._crisp_add_identity_options(menu, _("Site Identity"))
         _crisp_relocate_menu_option(menu, "title", _("Site Identity"))
         self._crisp_add_contact_options(menu, _("Contact"), map_proxy)
@@ -1780,7 +1780,7 @@ class CrispWebOptions(NavWebOptions):
             _(
                 "Select the filter that restricts the people who appear "
                 "on the site. Every built-in choice is built around the "
-                "Filter Person. The tree depth on the Crisp Trees and "
+                "Filter Person. The tree depth on the Trees and "
                 "Records tab shapes only the text tree on person pages, "
                 "not the people included by the filter."
             )
@@ -1883,7 +1883,7 @@ class CrispWebOptions(NavWebOptions):
 
     def _crisp_add_appearance_options(self, menu, category):
         """
-        States the Crisp Appearance tab of the dialog: the presentation
+        States the Appearance tab of the dialog: the presentation
         palette, the portrait settings, the media gallery disclosure,
         the search indexing, and the handling of external links.
         """
@@ -2159,7 +2159,7 @@ class CrispWebOptions(NavWebOptions):
 
     def _crisp_add_tree_record_options(self, menu, category):
         """
-        States the Crisp Trees and Records tab of the dialog: the text
+        States the Trees and Records tab of the dialog: the text
         trees of person pages, the sources directory grouping, and the
         disclosure of source references.
         """
@@ -2196,7 +2196,7 @@ class CrispWebOptions(NavWebOptions):
 
     def _crisp_add_dna_tag_options(self, menu, category):
         """
-        States the Crisp DNA and Tags tab of the dialog: the tag directory
+        States the DNA and Tags tab of the dialog: the tag directory
         and tag and event lists, and the DNA directory and thresholds.
         """
         # Tags and events
@@ -3143,19 +3143,19 @@ class CrispWebOptions(NavWebOptions):
 
     def _crisp_promote_tabs(self, menu):
         """
-        Places the Crisp Appearance, Crisp Trees and Records, Crisp DNA
-        and Tags, Site Identity, and Contact tabs after the Report
-        Options tab, so the dialog opens on the settings of the report
-        before the further tabs of the base report.
+        Places the Appearance, Trees and Records, DNA and Tags, Site
+        Identity, and Contact tabs after the Report Options tab, so the
+        dialog opens on the settings of the report before the further
+        tabs of the base report.
         """
         categories = menu.get_categories()
         report_label = _("Report Options")
         promoted = [
             name
             for name in (
-                _("Crisp Appearance"),
-                _("Crisp Trees and Records"),
-                _("Crisp DNA and Tags"),
+                _("Appearance"),
+                _("Trees and Records"),
+                _("DNA and Tags"),
                 _("Site Identity"),
                 _("Contact"),
             )
